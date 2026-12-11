@@ -286,3 +286,11 @@ html:has(.viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .brick, .brick.is-snap, .viewer[open] { animation: none; transition: none; }
 }
+
+/* ---------- selection ----------
+   Selected text gets a soft tint of the brick colour, not a solid block of it
+   (a solid accent, with Safari filling the gaps between blocks, drew a full-width
+   band across the page). The bar, the tabs and the empty Coming soon panels are
+   labels, not text to copy, so they do not select at all. */
+::selection { background: color-mix(in oklab, var(--sc-accent) 22%, transparent); color: inherit; }
+.bar, .tabs, .panel--soon, .zoom, .viewer__bar { -webkit-user-select: none; user-select: none; }

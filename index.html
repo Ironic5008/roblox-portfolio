@@ -23,61 +23,31 @@
   <h1 class="bar__mark"><a href="#top">Ironic</a> <span>Roblox maps</span></h1>
   <nav class="bar__index" aria-label="Maps">
     <!-- One link per map, same order as the page. Contact stays last. -->
-    <a href="#sky-island">Sky Island</a>
     <a href="#trucking-town">Trucking Town</a>
+    <a href="#sky-island">Sky Island</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main id="top">
 
-  <!-- ============ MAP: Sky Island (hero, builds on load) ============ -->
-  <section class="map map--hero" id="sky-island" data-index>
-    <div class="piece" style="--ar: 1150 / 599">
-      <figure class="plate" data-build="load" data-parts="1688">
-        <img src="maps/sky-island/1.webp" width="1150" height="599"
-             alt="A round floating sky island with pine trees and dirt paths, seen from above.">
+  <!-- Biggest build first. The first map gets class "map--hero" so it fills
+       the opening screen. -->
+
+  <!-- ============ MAP: Trucking Town (big build: hero + street level) ============ -->
+  <section class="map map--hero" id="trucking-town" data-index>
+    <div class="piece" style="--ar: 1196 / 500">
+      <figure class="plate" data-build data-parts="66523">
+        <img src="maps/trucking-town/1.webp" width="1196" height="500"
+             alt="An American town from the air: a river port with cranes and a ship, a park, downtown towers and farmland on the hills.">
       </figure>
       <dl class="label">
-        <div class="label__name"><dt class="sr">Map</dt><dd><h2>Sky Island</h2></dd></div>
-        <div><dt>Type</dt><dd>PvP arena</dd></div>
-        <div><dt>Size</dt><dd>208 studs wide</dd></div>
-        <div><dt>Parts</dt><dd class="label__num" data-parts-count>1,688</dd></div>
+        <div class="label__name"><dt class="sr">Map</dt><dd><h2>Trucking Town</h2></dd></div>
+        <div><dt>Type</dt><dd>Trucking sim</dd></div>
+        <div><dt>Size</dt><dd>4,000 × 4,000 studs</dd></div>
+        <div><dt>Parts</dt><dd class="label__num" data-parts-count>66,523</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section class="details details--two" aria-label="Sky Island, more views">
-    <div class="details__grid" data-sc-in data-sc-stagger="70">
-      <figure>
-        <img src="maps/sky-island/2.webp" width="1150" height="599" loading="lazy"
-             alt="The island cut down to its centre and first ring.">
-      </figure>
-      <figure>
-        <img src="maps/sky-island/3.webp" width="1150" height="599" loading="lazy"
-             alt="The island as a ring with an open centre.">
-        <figcaption>Five ring setups. One island.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ MAP: Trucking Town (the peak, builds under scroll) ============ -->
-  <section class="map" id="trucking-town" data-index data-sc-act="pin" data-sc-span="2.1">
-    <div data-sc-stage class="map__stage">
-      <div class="piece" style="--ar: 1196 / 500">
-        <figure class="plate" data-build="scroll" data-parts="66523">
-          <img src="maps/trucking-town/1.webp" width="1196" height="500" loading="lazy"
-               alt="An American town from the air: a river port with cranes and a ship, a park, downtown towers and farmland on the hills.">
-        </figure>
-        <dl class="label">
-          <div class="label__name"><dt class="sr">Map</dt><dd><h2>Trucking Town</h2></dd></div>
-          <div><dt>Type</dt><dd>Trucking sim</dd></div>
-          <div><dt>Size</dt><dd>4,000 × 4,000 studs</dd></div>
-          <div><dt>Parts</dt><dd class="label__num" data-parts-count>66,523</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-        </dl>
-      </div>
     </div>
   </section>
 
@@ -93,28 +63,44 @@
     </div>
   </section>
 
-  <!--
-    NEW MAP TEMPLATE. Copy both sections, put them ABOVE the contact section,
-    and fill in. Rules are in ../CLAUDE.md section 4.
-    - Real numbers only (parts, size). No number, leave the row out.
-    - --ar is the image's own width / height.
-    - data-build="scroll" + data-sc-act="pin". Span: 2.0 for most maps,
-      up to 2.1 for a big one.
+  <!-- ============ MAP: Sky Island (small build: one image) ============ -->
+  <section class="map" id="sky-island" data-index>
+    <div class="piece" style="--ar: 1150 / 599">
+      <figure class="plate" data-build data-parts="1688">
+        <img src="maps/sky-island/1.webp" width="1150" height="599" loading="lazy"
+             alt="A round floating sky island with pine trees and dirt paths, seen from above.">
+      </figure>
+      <dl class="label">
+        <div class="label__name"><dt class="sr">Map</dt><dd><h2>Sky Island</h2></dd></div>
+        <div><dt>Type</dt><dd>PvP arena</dd></div>
+        <div><dt>Size</dt><dd>208 studs wide</dd></div>
+        <div><dt>Parts</dt><dd class="label__num" data-parts-count>1,688</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </div>
+  </section>
 
-  <section class="map" id="SLUG" data-index data-sc-act="pin" data-sc-span="2.0">
-    <div data-sc-stage class="map__stage">
-      <div class="piece" style="--ar: W / H">
-        <figure class="plate" data-build="scroll" data-parts="PARTS">
-          <img src="maps/SLUG/1.webp" width="W" height="H" loading="lazy" alt="What the shot shows.">
-        </figure>
-        <dl class="label">
-          <div class="label__name"><dt class="sr">Map</dt><dd><h2>NAME</h2></dd></div>
-          <div><dt>Type</dt><dd>GENRE</dd></div>
-          <div><dt>Size</dt><dd>SIZE</dd></div>
-          <div><dt>Parts</dt><dd class="label__num" data-parts-count>PARTS, with commas</dd></div>
-          <div><dt>Year</dt><dd>YEAR</dd></div>
-        </dl>
-      </div>
+  <!--
+    NEW MAP TEMPLATE. Rules are in ../CLAUDE.md section 4.
+    - Order: biggest build first. Only the first map has class "map--hero".
+    - Small build: the map section only, one image.
+      Big build: add the details section (one more image). Huge build: use
+      details--two for two more (3 to 4 images in all, never more).
+    - Real numbers only (parts, size). No number, leave the row out.
+    - --ar is the hero image's own width / height.
+
+  <section class="map" id="SLUG" data-index>
+    <div class="piece" style="--ar: W / H">
+      <figure class="plate" data-build data-parts="PARTS">
+        <img src="maps/SLUG/1.webp" width="W" height="H" loading="lazy" alt="What the shot shows.">
+      </figure>
+      <dl class="label">
+        <div class="label__name"><dt class="sr">Map</dt><dd><h2>NAME</h2></dd></div>
+        <div><dt>Type</dt><dd>GENRE</dd></div>
+        <div><dt>Size</dt><dd>SIZE</dd></div>
+        <div><dt>Parts</dt><dd class="label__num" data-parts-count>PARTS, with commas</dd></div>
+        <div><dt>Year</dt><dd>YEAR</dd></div>
+      </dl>
     </div>
   </section>
   <section class="details details--one" aria-label="NAME, more views">

@@ -51,7 +51,7 @@ body { background: var(--sc-canvas); color: var(--sc-ink); }
 
 /* ---------- a map: the plate and its label ---------- */
 .map--hero { min-height: 100svh; display: grid; place-items: center; padding-top: var(--bar-h); padding-bottom: var(--sc-6); }
-.map__stage { height: 100svh; display: grid; place-items: center; padding-top: var(--bar-h); }
+.map:not(.map--hero) { display: grid; place-items: center; padding: var(--sc-8) var(--sc-gutter) var(--sc-section); }
 
 .piece {
   /* The plate is as wide as it can be while plate + label still fit the screen. */

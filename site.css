@@ -49,72 +49,75 @@ body { background: var(--sc-canvas); color: var(--sc-ink); }
 .bar__index a[aria-current="true"]::after { transform: scaleX(1); }
 @media (hover: hover) and (pointer: fine) { .bar__index a:hover { color: var(--sc-ink); } }
 
-/* ---------- a map: the plate and its label ---------- */
-.map--hero { min-height: 100svh; display: grid; place-items: center; padding-top: var(--bar-h); padding-bottom: var(--sc-6); }
-.map:not(.map--hero) { display: grid; place-items: center; padding: var(--sc-8) var(--sc-gutter) var(--sc-section); }
+/* ---------- a map: one block holds its name, facts and every image ---------- */
+.map {
+  max-width: 84rem; margin-inline: auto;
+  padding: var(--sc-5) var(--sc-gutter) 0;
+  box-sizing: content-box;
+}
+.map + .map { margin-top: var(--sc-section); }
+.map:first-of-type { padding-top: calc(var(--bar-h) + var(--sc-4)); }
 
-.piece {
-  /* The plate is as wide as it can be while plate + label still fit the screen. */
-  width: min(calc(100vw - 2 * var(--sc-gutter)), calc((100svh - var(--bar-h) - 11rem) * (var(--ar))), 84rem);
+/* The rule above the name is what ties a map's pictures together. */
+.map__head {
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;
+  gap: var(--sc-3) var(--sc-6);
+  padding-top: var(--sc-4); margin-bottom: var(--sc-4);
+  border-top: 1px solid color-mix(in oklab, var(--sc-ink) 18%, transparent);
+}
+.map__head h2 {
+  margin: 0; font-size: var(--sc-t-xl); font-weight: 600;
+  letter-spacing: var(--sc-track-snug); line-height: 1;
+}
+.map__facts { margin: 0; display: flex; flex-wrap: wrap; gap: var(--sc-2) clamp(1.25rem, 3vw, 2.5rem); }
+.map__facts > div { display: flex; flex-direction: column; gap: var(--sc-1); }
+.map__facts dt {
+  font-family: var(--mono); font-size: var(--sc-t-xs); color: var(--sc-ink-soft);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.map__facts dd { margin: 0; font-size: var(--sc-t-sm); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.map figure { margin: 0; }
+.map img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radius); background: var(--sc-surface);
+}
+.map__main img { box-shadow: var(--sc-e2); }
+
+/* More views sit tight under the main shot, inside the same block. */
+.map__more {
+  margin-top: var(--sc-3);
+  display: grid; gap: var(--sc-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.map__more img { box-shadow: var(--sc-e1); }
+.map__more:has(> figure:nth-child(2)) img { aspect-ratio: 16 / 9; object-fit: cover; }
+.map figcaption {
+  margin-top: var(--sc-2);
+  font-family: var(--mono); font-size: var(--sc-t-xs); color: var(--sc-ink-soft);
 }
 
-.plate {
-  position: relative; margin: 0; aspect-ratio: var(--ar);
-  border-radius: var(--radius); overflow: hidden;
-  background: var(--sc-surface);
-  box-shadow: var(--sc-e2);
+/* ---------- contact: typeset like a label ---------- */
+.contact {
+  margin-top: var(--sc-section);
+  min-height: 52svh; display: grid; grid-template-rows: 1fr auto;
+  padding: 0 var(--sc-gutter) var(--sc-6);
 }
-.plate img, .plate canvas {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+.contact__plate {
+  align-self: start; padding-top: var(--sc-4);
+  border-top: 1px solid color-mix(in oklab, var(--sc-ink) 18%, transparent);
+  max-width: 84rem; width: 100%; margin-inline: auto; }
+.contact__name {
+  margin: 0 0 var(--sc-6); font-size: var(--sc-t-3xl); font-weight: 600;
+  letter-spacing: var(--sc-track-tight); line-height: 0.98;
 }
-.plate canvas { opacity: 0; }
-.plate.is-building img { opacity: 0; }
-.plate.is-building canvas { opacity: 1; }
-
-.label {
-  margin: var(--sc-5) 0 0; display: flex; align-items: flex-end; flex-wrap: wrap;
-  gap: var(--sc-3) clamp(1.25rem, 3.2vw, 3rem);
-}
+.label { display: flex; flex-wrap: wrap; gap: var(--sc-3) clamp(1.25rem, 3.2vw, 3rem); }
 .label > div { display: flex; flex-direction: column; gap: var(--sc-1); }
 .label dt {
   font-family: var(--mono); font-size: var(--sc-t-xs); color: var(--sc-ink-soft);
   text-transform: uppercase; letter-spacing: 0.06em;
 }
 .label dd { margin: 0; font-size: var(--sc-t-sm); font-weight: 500; }
-.label__name { margin-inline-end: auto; }
-.label__name h2 {
-  margin: 0; font-size: var(--sc-t-xl); font-weight: 600;
-  letter-spacing: var(--sc-track-snug); line-height: 1;
-}
-.label__num { font-variant-numeric: tabular-nums; color: var(--sc-accent); min-width: 6ch; }
-
-/* ---------- details: more views of the same map ---------- */
-.details { padding: var(--sc-7) var(--sc-gutter) var(--sc-section); }
-.details__grid { max-width: 84rem; margin-inline: auto; display: grid; gap: var(--sc-5); }
-.details figure { margin: 0; }
-.details img {
-  width: 100%; height: auto; display: block; border-radius: var(--radius);
-  box-shadow: var(--sc-e1);
-}
-.details figcaption, .details__note {
-  font-family: var(--mono); font-size: var(--sc-t-xs); color: var(--sc-ink-soft);
-  margin: var(--sc-3) 0 0;
-}
-.details--two .details__grid { grid-template-columns: 7fr 5fr; align-items: start; }
-.details--two figure:nth-child(2) { margin-top: 14%; }
-.details--one .details__grid { grid-template-columns: 3fr 9fr; align-items: end; }
-.details--one .details__note { margin: 0 0 var(--sc-2); }
-
-/* ---------- contact: typeset like a label ---------- */
-.contact {
-  min-height: 64svh; display: grid; grid-template-rows: 1fr auto;
-  padding: var(--sc-8) var(--sc-gutter) var(--sc-6);
-}
-.contact__plate { align-self: center; max-width: 84rem; width: 100%; margin-inline: auto; }
-.contact__name {
-  margin: 0 0 var(--sc-6); font-size: var(--sc-t-3xl); font-weight: 600;
-  letter-spacing: var(--sc-track-tight); line-height: 0.98;
-}
 .label--stack { margin: 0; align-items: flex-start; }
 .copy {
   font: inherit; font-weight: 500; color: var(--sc-ink); background: none; border: 0; padding: 0;
@@ -140,13 +143,8 @@ a:focus-visible, button:focus-visible {
 /* ---------- phones ---------- */
 @media (max-width: 700px) {
   .bar__mark span { display: none; }
-  .piece { width: calc(100vw - 2 * var(--sc-gutter)); }
-  .plate { aspect-ratio: 4 / 3; }
-  .label { display: grid; grid-template-columns: 1fr 1fr; }
-  .label__name { grid-column: 1 / -1; }
-  .details--two .details__grid, .details--one .details__grid { grid-template-columns: 1fr; }
-  .details--two figure:nth-child(2) { margin-top: 0; }
-  .details--one .details__note { order: 2; margin: 0; }
-  .label--stack { grid-template-columns: 1fr; }
+  .map__head { flex-direction: column; align-items: flex-start; }
+  .map__facts { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .label--stack { display: grid; grid-template-columns: 1fr; }
   .contact__name { font-size: var(--sc-t-2xl); }
 }

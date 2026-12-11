@@ -31,88 +31,80 @@
 
 <main id="top">
 
-  <!-- Biggest build first. The first map gets class "map--hero" so it fills
-       the opening screen. -->
+  <!-- One <article class="map"> per map. Everything about a map (name, facts,
+       every image) lives inside its own article, so it is never unclear which
+       image belongs to which map. Biggest build first. -->
 
-  <!-- ============ MAP: Trucking Town (big build: hero + street level) ============ -->
-  <section class="map map--hero" id="trucking-town" data-index>
-    <div class="piece" style="--ar: 2000 / 871">
-      <figure class="plate" data-build data-parts="72233">
-        <img src="maps/trucking-town/1.webp" width="2000" height="871"
-             alt="An American town from the air: warehouses with parked semi trailers, a water tower, wind turbines on the hills and downtown towers behind.">
-      </figure>
-      <dl class="label">
-        <div class="label__name"><dt class="sr">Map</dt><dd><h2>Trucking Town</h2></dd></div>
+  <!-- ============ MAP: Trucking Town (big build) ============ -->
+  <article class="map" id="trucking-town" data-index aria-labelledby="trucking-town-name">
+    <header class="map__head">
+      <h2 id="trucking-town-name">Trucking Town</h2>
+      <dl class="map__facts">
         <div><dt>Type</dt><dd>Trucking sim</dd></div>
         <div><dt>Size</dt><dd>4,000 × 4,000 studs</dd></div>
-        <div><dt>Parts</dt><dd class="label__num" data-parts-count>72,233</dd></div>
+        <div><dt>Parts</dt><dd>72,233</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <section class="details details--one" aria-label="Trucking Town, more views">
-    <div class="details__grid">
-      <p class="details__note" data-sc-in>Houses, yards and quiet streets.</p>
-      <figure data-sc-act="flow">
-        <div data-sc-reveal="left" data-sc-reveal-at="0.12 0.5">
-          <img src="maps/trucking-town/2.webp" width="1600" height="697" loading="lazy"
-               alt="A neighbourhood of houses around a white church, with the port cranes and downtown towers behind.">
-        </div>
+    </header>
+    <figure class="map__main">
+      <img src="maps/trucking-town/1.webp" width="2480" height="1080"
+           alt="An American town from the air: warehouses with parked semi trailers, a water tower, wind turbines on the hills and downtown towers behind.">
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/trucking-town/2.webp" width="2480" height="1080" loading="lazy"
+             alt="A neighbourhood of houses around a white church, with the port cranes and downtown towers behind.">
+        <figcaption>Houses, yards and quiet streets.</figcaption>
       </figure>
     </div>
-  </section>
+  </article>
 
   <!-- ============ MAP: Sky Island (small build: one image) ============ -->
-  <section class="map" id="sky-island" data-index>
-    <div class="piece" style="--ar: 1150 / 599">
-      <figure class="plate" data-build data-parts="1688">
-        <img src="maps/sky-island/1.webp" width="1150" height="599" loading="lazy"
-             alt="A round floating sky island with pine trees and dirt paths, seen from above.">
-      </figure>
-      <dl class="label">
-        <div class="label__name"><dt class="sr">Map</dt><dd><h2>Sky Island</h2></dd></div>
+  <article class="map" id="sky-island" data-index aria-labelledby="sky-island-name">
+    <header class="map__head">
+      <h2 id="sky-island-name">Sky Island</h2>
+      <dl class="map__facts">
         <div><dt>Type</dt><dd>PvP arena</dd></div>
         <div><dt>Size</dt><dd>208 studs wide</dd></div>
-        <div><dt>Parts</dt><dd class="label__num" data-parts-count>1,688</dd></div>
+        <div><dt>Parts</dt><dd>1,688</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
       </dl>
-    </div>
-  </section>
+    </header>
+    <figure class="map__main">
+      <img src="maps/sky-island/1.webp" width="1150" height="599" loading="lazy"
+           alt="A round floating sky island with pine trees and dirt paths, seen from above.">
+    </figure>
+  </article>
 
   <!--
     NEW MAP TEMPLATE. Rules are in ../CLAUDE.md section 4.
-    - Order: biggest build first. Only the first map has class "map--hero".
-    - Small build: the map section only, one image.
-      Big build: add the details section (one more image). Huge build: use
-      details--two for two more (3 to 4 images in all, never more).
+    - One article per map. All of a map's images go inside its own article.
+    - Order: biggest build first.
+    - Small build: the main image only, delete the map__more block.
+      Big build: 2 more images in map__more (3 in all). Huge: up to 3 more (4 in all, never more).
     - Real numbers only (parts, size). No number, leave the row out.
-    - --ar is the hero image's own width / height.
+    - No animation on images. They just show.
 
-  <section class="map" id="SLUG" data-index>
-    <div class="piece" style="--ar: W / H">
-      <figure class="plate" data-build data-parts="PARTS">
-        <img src="maps/SLUG/1.webp" width="W" height="H" loading="lazy" alt="What the shot shows.">
-      </figure>
-      <dl class="label">
-        <div class="label__name"><dt class="sr">Map</dt><dd><h2>NAME</h2></dd></div>
+  <article class="map" id="SLUG" data-index aria-labelledby="SLUG-name">
+    <header class="map__head">
+      <h2 id="SLUG-name">NAME</h2>
+      <dl class="map__facts">
         <div><dt>Type</dt><dd>GENRE</dd></div>
         <div><dt>Size</dt><dd>SIZE</dd></div>
-        <div><dt>Parts</dt><dd class="label__num" data-parts-count>PARTS, with commas</dd></div>
+        <div><dt>Parts</dt><dd>PARTS, with commas</dd></div>
         <div><dt>Year</dt><dd>YEAR</dd></div>
       </dl>
-    </div>
-  </section>
-  <section class="details details--one" aria-label="NAME, more views">
-    <div class="details__grid">
-      <p class="details__note" data-sc-in>Four to six words.</p>
-      <figure data-sc-act="flow">
-        <div data-sc-reveal="left" data-sc-reveal-at="0.12 0.5">
-          <img src="maps/SLUG/2.webp" width="W" height="H" loading="lazy" alt="What the shot shows.">
-        </div>
+    </header>
+    <figure class="map__main">
+      <img src="maps/SLUG/1.webp" width="W" height="H" loading="lazy" alt="What the shot shows.">
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/SLUG/2.webp" width="W" height="H" loading="lazy" alt="What the shot shows.">
+        <figcaption>Four to six words.</figcaption>
       </figure>
     </div>
-  </section>
+  </article>
   -->
 
   <!-- ============ CONTACT (always last) ============ -->
@@ -137,6 +129,6 @@
 
 <script src="scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body);</script>
-<script src="build.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -148,3 +148,83 @@ a:focus-visible, button:focus-visible {
   .label--stack { display: grid; grid-template-columns: 1fr; }
   .contact__name { font-size: var(--sc-t-2xl); }
 }
+
+/* ---------- the brick: one playful touch, never on the images ---------- */
+.bar__id { display: flex; align-items: center; gap: var(--sc-3); }
+.brick {
+  width: 1.75rem; height: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 5px; flex: none;
+  filter: drop-shadow(0 1px 0 color-mix(in oklab, var(--sc-ink) 30%, transparent));
+  transition: transform 140ms var(--sc-ease-out);
+}
+.brick svg { display: block; width: 100%; height: 100%; }
+.brick__body { fill: var(--sc-accent); transition: fill 200ms var(--sc-ease-out); }
+.brick circle {
+  fill: color-mix(in oklab, var(--sc-accent) 78%, white);
+  stroke: color-mix(in oklab, var(--sc-accent) 70%, black); stroke-width: 0.8;
+  transition: fill 200ms var(--sc-ease-out), stroke 200ms var(--sc-ease-out);
+}
+.brick:active { transform: translateY(2px) scale(0.94); }
+.brick.is-snap { animation: brick-snap 260ms var(--sc-ease-out); }
+@keyframes brick-snap {
+  0% { transform: translateY(-3px); }
+  55% { transform: translateY(1px) scale(0.96); }
+  100% { transform: none; }
+}
+@media (hover: hover) and (pointer: fine) { .brick:hover { transform: translateY(-1px); } }
+
+/* ---------- viewer: an image, whole ---------- */
+.zoom {
+  display: block; width: 100%; padding: 0; border: 0; background: none;
+  border-radius: var(--radius); cursor: zoom-in;
+}
+.zoom:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+
+.viewer {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: #0C0D0F; color: #F1F2F0;
+}
+.viewer::backdrop { background: transparent; }
+.viewer[open] { display: grid; grid-template-rows: 1fr auto; animation: viewer-in 160ms var(--sc-ease-out); }
+@keyframes viewer-in { from { opacity: 0; } }
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer__fig {
+  margin: 0; min-height: 0; display: grid; place-items: center;
+  padding: var(--sc-4) var(--sc-gutter) 0; cursor: zoom-out;
+}
+.viewer__fig img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  border-radius: var(--radius); cursor: default;
+}
+.viewer__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sc-4);
+  padding: var(--sc-3) var(--sc-gutter) max(var(--sc-3), env(safe-area-inset-bottom));
+  font-family: var(--mono); font-size: var(--sc-t-xs);
+}
+.viewer__cap { margin: 0; color: rgb(241 242 240 / 0.7); }
+.viewer__cap strong { color: #F1F2F0; font-weight: 500; margin-inline-end: var(--sc-2); }
+.viewer__nav { display: flex; align-items: center; gap: var(--sc-2); }
+.viewer__nav.is-single [data-step], .viewer__nav.is-single .viewer__pos { display: none; }
+.viewer__pos { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; color: rgb(241 242 240 / 0.7); }
+.viewer__nav button {
+  font: inherit; color: #F1F2F0; background: rgb(241 242 240 / 0.08);
+  border: 0; border-radius: 4px; padding: 0.55rem 0.8rem; cursor: pointer;
+  min-width: 2.75rem; min-height: 2.75rem;
+}
+.viewer__nav button:focus-visible { outline: 2px solid #F1F2F0; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .viewer__nav button:hover { background: rgb(241 242 240 / 0.16); } }
+@media (max-width: 700px) {
+  .bar__id { gap: var(--sc-2); }
+  .brick { width: 1.5rem; height: 1.5rem; }
+  .bar__index { gap: 0.8rem; }
+  .bar__index a { white-space: nowrap; }
+  /* Portrait phones: show the picture big and let it pan sideways. */
+  .viewer__fig { overflow-x: auto; place-items: center start; padding-inline: 0; overscroll-behavior: contain; }
+  .viewer__fig img { height: min(62dvh, 1080px); max-height: none; max-width: none; border-radius: 0; }
+  .viewer__bar { flex-direction: column; align-items: stretch; }
+  .viewer__nav { justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brick, .brick.is-snap, .viewer[open] { animation: none; transition: none; }
+}

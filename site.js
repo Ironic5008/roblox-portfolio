@@ -24,3 +24,111 @@ document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
     setTimeout(() => { hint.textContent = 'Copy'; }, 1800);
   });
 });
+
+/* Viewer: click any map image to see it whole. Arrows step through the
+   pictures of the same map; Esc, the close button or a click outside closes. */
+(() => {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'viewer';
+  dlg.setAttribute('aria-label', 'Image viewer');
+  dlg.innerHTML = `
+    <figure class="viewer__fig"><img alt=""></figure>
+    <div class="viewer__bar">
+      <p class="viewer__cap"><strong></strong> <span></span></p>
+      <div class="viewer__nav">
+        <button type="button" data-step="-1" aria-label="Previous image">&larr;</button>
+        <span class="viewer__pos"></span>
+        <button type="button" data-step="1" aria-label="Next image">&rarr;</button>
+        <button type="button" class="viewer__close" aria-label="Close">Close</button>
+      </div>
+    </div>`;
+  document.body.append(dlg);
+  const img = dlg.querySelector('img');
+  const fig = dlg.querySelector('.viewer__fig');
+  const name = dlg.querySelector('.viewer__cap strong');
+  const cap = dlg.querySelector('.viewer__cap span');
+  const pos = dlg.querySelector('.viewer__pos');
+  const nav = dlg.querySelector('.viewer__nav');
+  let set = [], i = 0;
+
+  const show = () => {
+    const src = set[i];
+    img.src = src.currentSrc || src.src;
+    img.alt = src.alt;
+    const fc = src.closest('figure').querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent : '';
+    pos.textContent = set.length > 1 ? `${i + 1} / ${set.length}` : '';
+    /* On a phone the picture is wider than the screen: start in its middle. */
+    const centre = () => { fig.scrollLeft = (fig.scrollWidth - fig.clientWidth) / 2; };
+    if (img.complete) requestAnimationFrame(centre); else img.onload = centre;
+  };
+  const step = (d) => { if (set.length > 1) { i = (i + d + set.length) % set.length; show(); } };
+
+  document.querySelectorAll('.map').forEach((map) => {
+    const imgs = [...map.querySelectorAll('figure img')];
+    const title = map.querySelector('h2').textContent;
+    imgs.forEach((im, n) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'zoom';
+      btn.setAttribute('aria-label', `View full size: ${im.alt}`);
+      im.replaceWith(btn);
+      btn.append(im);
+      btn.addEventListener('click', () => {
+        set = imgs; i = n; name.textContent = title;
+        nav.classList.toggle('is-single', imgs.length < 2);
+        show();
+        dlg.showModal();
+      });
+    });
+  });
+
+  dlg.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b?.dataset.step) return step(+b.dataset.step);
+    if (b?.classList.contains('viewer__close') || e.target === dlg || e.target.classList.contains('viewer__fig')) dlg.close();
+  });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+  /* Swipe on phones, only where the picture is not being panned. */
+  let x0 = null;
+  dlg.addEventListener('touchstart', (e) => {
+    const onPan = fig.contains(e.target) && fig.scrollWidth > fig.clientWidth + 1;
+    x0 = e.touches.length === 1 && !onPan ? e.touches[0].clientX : null;
+  }, { passive: true });
+  dlg.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    x0 = null;
+  });
+})();
+
+/* The brick in the bar: press it and it snaps to the next brick colour.
+   The whole site's accent follows, and the browser remembers the pick. */
+(() => {
+  const brick = document.querySelector('.brick');
+  if (!brick) return;
+  const colours = [
+    ['Blue', '#2F4BEF'], ['Red', '#C8202A'], ['Green', '#1E7A3C'],
+    ['Orange', '#B8520F'], ['Purple', '#6A35C9'], ['Black', '#15171A'],
+  ];
+  const icon = document.querySelector('link[rel="icon"]');
+  let n = 0;
+  try { n = Math.max(0, colours.findIndex(([k]) => k === localStorage.getItem('ironic-brick'))); } catch {}
+  const apply = () => {
+    const [label, hex] = colours[n];
+    document.documentElement.style.setProperty('--sc-accent', hex);
+    brick.setAttribute('aria-label', `Brick colour: ${label}. Press for the next one.`);
+    if (icon) icon.href = icon.href.replace(/fill='%23[0-9A-Fa-f]{6}'\/><\/svg>$/, `fill='%23${hex.slice(1)}'/></svg>`);
+  };
+  apply();
+  brick.addEventListener('click', () => {
+    n = (n + 1) % colours.length;
+    apply();
+    try { localStorage.setItem('ironic-brick', colours[n][0]); } catch {}
+    brick.classList.remove('is-snap'); void brick.offsetWidth; brick.classList.add('is-snap');
+  });
+})();

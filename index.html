@@ -20,7 +20,13 @@
 <span data-sc-progress></span>
 
 <header class="bar">
-  <h1 class="bar__mark"><a href="#top">Ironic</a> <span>Roblox maps</span></h1>
+  <div class="bar__id">
+    <!-- The one playful touch: press the brick, the site snaps to a new colour. -->
+    <button class="brick" type="button" title="Snap a new colour" aria-label="Brick colour. Press for the next one.">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect class="brick__body" width="32" height="32" rx="6"/><circle cx="11" cy="11" r="4"/><circle cx="21" cy="11" r="4"/><circle cx="11" cy="21" r="4"/><circle cx="21" cy="21" r="4"/></svg>
+    </button>
+    <h1 class="bar__mark"><a href="#top">Ironic</a> <span>Roblox maps</span></h1>
+  </div>
   <nav class="bar__index" aria-label="Maps">
     <!-- One link per map, same order as the page. Contact stays last. -->
     <a href="#trucking-town">Trucking Town</a>

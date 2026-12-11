@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ironic · Roblox maps</title>
+<meta name="description" content="Roblox maps built by Ironic.">
+<meta property="og:title" content="Ironic · Roblox maps">
+<meta property="og:description" content="Roblox maps built by Ironic.">
+<meta property="og:image" content="maps/trucking-town/1.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315171A'/><circle cx='11' cy='11' r='3.2' fill='%23F1F2F0'/><circle cx='21' cy='11' r='3.2' fill='%23F1F2F0'/><circle cx='11' cy='21' r='3.2' fill='%23F1F2F0'/><circle cx='21' cy='21' r='3.2' fill='%232F4BEF'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<span data-sc-progress></span>
+
+<header class="bar">
+  <h1 class="bar__mark"><a href="#top">Ironic</a> <span>Roblox maps</span></h1>
+  <nav class="bar__index" aria-label="Maps">
+    <!-- One link per map, same order as the page. Contact stays last. -->
+    <a href="#sky-island">Sky Island</a>
+    <a href="#trucking-town">Trucking Town</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ MAP: Sky Island (hero, builds on load) ============ -->
+  <section class="map map--hero" id="sky-island" data-index>
+    <div class="piece" style="--ar: 1150 / 599">
+      <figure class="plate" data-build="load" data-parts="1688">
+        <img src="maps/sky-island/1.webp" width="1150" height="599"
+             alt="A round floating sky island with pine trees and dirt paths, seen from above.">
+      </figure>
+      <dl class="label">
+        <div class="label__name"><dt class="sr">Map</dt><dd><h2>Sky Island</h2></dd></div>
+        <div><dt>Type</dt><dd>PvP arena</dd></div>
+        <div><dt>Size</dt><dd>208 studs wide</dd></div>
+        <div><dt>Parts</dt><dd class="label__num" data-parts-count>1,688</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="details details--two" aria-label="Sky Island, more views">
+    <div class="details__grid" data-sc-in data-sc-stagger="70">
+      <figure>
+        <img src="maps/sky-island/2.webp" width="1150" height="599" loading="lazy"
+             alt="The island cut down to its centre and first ring.">
+      </figure>
+      <figure>
+        <img src="maps/sky-island/3.webp" width="1150" height="599" loading="lazy"
+             alt="The island as a ring with an open centre.">
+        <figcaption>Five ring setups. One island.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ MAP: Trucking Town (the peak, builds under scroll) ============ -->
+  <section class="map" id="trucking-town" data-index data-sc-act="pin" data-sc-span="2.1">
+    <div data-sc-stage class="map__stage">
+      <div class="piece" style="--ar: 1196 / 500">
+        <figure class="plate" data-build="scroll" data-parts="66523">
+          <img src="maps/trucking-town/1.webp" width="1196" height="500" loading="lazy"
+               alt="An American town from the air: a river port with cranes and a ship, a park, downtown towers and farmland on the hills.">
+        </figure>
+        <dl class="label">
+          <div class="label__name"><dt class="sr">Map</dt><dd><h2>Trucking Town</h2></dd></div>
+          <div><dt>Type</dt><dd>Trucking sim</dd></div>
+          <div><dt>Size</dt><dd>4,000 × 4,000 studs</dd></div>
+          <div><dt>Parts</dt><dd class="label__num" data-parts-count>66,523</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="details details--one" aria-label="Trucking Town, more views">
+    <div class="details__grid">
+      <p class="details__note" data-sc-in>Street level. Every road drivable.</p>
+      <figure data-sc-act="flow">
+        <div data-sc-reveal="left" data-sc-reveal-at="0.12 0.5">
+          <img src="maps/trucking-town/2.webp" width="1196" height="500" loading="lazy"
+               alt="A four-lane road past warehouses and a port with red and blue container cranes.">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!--
+    NEW MAP TEMPLATE. Copy both sections, put them ABOVE the contact section,
+    and fill in. Rules are in ../CLAUDE.md section 4.
+    - Real numbers only (parts, size). No number, leave the row out.
+    - --ar is the image's own width / height.
+    - data-build="scroll" + data-sc-act="pin". Span: 2.0 for most maps,
+      up to 2.1 for a big one.
+
+  <section class="map" id="SLUG" data-index data-sc-act="pin" data-sc-span="2.0">
+    <div data-sc-stage class="map__stage">
+      <div class="piece" style="--ar: W / H">
+        <figure class="plate" data-build="scroll" data-parts="PARTS">
+          <img src="maps/SLUG/1.webp" width="W" height="H" loading="lazy" alt="What the shot shows.">
+        </figure>
+        <dl class="label">
+          <div class="label__name"><dt class="sr">Map</dt><dd><h2>NAME</h2></dd></div>
+          <div><dt>Type</dt><dd>GENRE</dd></div>
+          <div><dt>Size</dt><dd>SIZE</dd></div>
+          <div><dt>Parts</dt><dd class="label__num" data-parts-count>PARTS, with commas</dd></div>
+          <div><dt>Year</dt><dd>YEAR</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="details details--one" aria-label="NAME, more views">
+    <div class="details__grid">
+      <p class="details__note" data-sc-in>Four to six words.</p>
+      <figure data-sc-act="flow">
+        <div data-sc-reveal="left" data-sc-reveal-at="0.12 0.5">
+          <img src="maps/SLUG/2.webp" width="W" height="H" loading="lazy" alt="What the shot shows.">
+        </div>
+      </figure>
+    </div>
+  </section>
+  -->
+
+  <!-- ============ CONTACT (always last) ============ -->
+  <section class="contact" id="contact" data-index>
+    <div class="contact__plate" data-sc-in data-sc-stagger="60">
+      <h2 class="contact__name">Ironic</h2>
+      <dl class="label label--stack">
+        <div><dt>Builds</dt><dd>Roblox maps</dd></div>
+        <div><dt>Status</dt><dd>Open for commissions</dd></div>
+        <div><dt>Discord</dt><dd>
+          <button class="copy" type="button" data-copy="ironic5008">
+            <span class="copy__handle">ironic5008</span>
+            <span class="copy__hint" aria-live="polite">Copy</span>
+          </button>
+        </dd></div>
+      </dl>
+    </div>
+    <footer class="foot">© 2026 Ironic</footer>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="build.js"></script>
+</body>
+</html>

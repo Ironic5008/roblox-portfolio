@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ironic · Roblox maps</title>
-<meta name="description" content="Roblox maps built by Ironic.">
-<meta property="og:title" content="Ironic · Roblox maps">
-<meta property="og:description" content="Roblox maps built by Ironic.">
+<title>Ironic · Roblox creator</title>
+<meta name="description" content="Roblox maps, scripting, animation, UI and models by Ironic.">
+<meta property="og:title" content="Ironic · Roblox creator">
+<meta property="og:description" content="Roblox maps, scripting, animation, UI and models by Ironic.">
 <meta property="og:image" content="maps/trucking-town/1.webp">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315171A'/><circle cx='11' cy='11' r='3.2' fill='%23F1F2F0'/><circle cx='21' cy='11' r='3.2' fill='%23F1F2F0'/><circle cx='11' cy='21' r='3.2' fill='%23F1F2F0'/><circle cx='21' cy='21' r='3.2' fill='%232F4BEF'/></svg>">
+<link rel="icon" type="image/png" href="brand/favicon.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -20,23 +21,38 @@
 <span data-sc-progress></span>
 
 <header class="bar">
-  <div class="bar__id">
+  <a class="bar__id" href="#top">
+    <span class="logo"><img src="brand/logo.webp" width="256" height="256" alt=""></span>
+    <span class="bar__mark"><strong>Ironic</strong> <span>Roblox creator</span></span>
+  </a>
+  <div class="bar__end">
+    <a class="bar__link" href="#contact">Contact</a>
     <!-- The one playful touch: press the brick, the site snaps to a new colour. -->
     <button class="brick" type="button" title="Snap a new colour" aria-label="Brick colour. Press for the next one.">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect class="brick__body" width="32" height="32" rx="6"/><circle cx="11" cy="11" r="4"/><circle cx="21" cy="11" r="4"/><circle cx="11" cy="21" r="4"/><circle cx="21" cy="21" r="4"/></svg>
     </button>
-    <h1 class="bar__mark"><a href="#top">Ironic</a> <span>Roblox maps</span></h1>
   </div>
-  <nav class="bar__index" aria-label="Maps">
-    <!-- One link per map, same order as the page. Contact stays last. -->
-    <a href="#trucking-town">Trucking Town</a>
-    <a href="#sky-island">Sky Island</a>
-    <a href="#contact">Contact</a>
-  </nav>
 </header>
 
 <main id="top">
 
+  <h1 class="sr">Ironic, Roblox creator: maps, scripting, animation, UI and modeling</h1>
+
+  <!-- One tab per kind of work. A tab with work in it shows its count; an
+       empty one says Soon and its panel says Coming soon. When the first piece
+       of a new kind lands, replace that panel's Coming soon content with the
+       work and swap the Soon tag for the count. -->
+  <nav class="tabs" aria-label="Kind of work">
+   <div class="tabs__list" role="tablist">
+    <a class="tabs__tab" role="tab" href="#maps" id="tab-maps" aria-controls="maps" aria-selected="true">Maps <span class="tabs__n">2</span></a>
+    <a class="tabs__tab" role="tab" href="#scripting" id="tab-scripting" aria-controls="scripting" aria-selected="false">Scripting <span class="tabs__soon">Soon</span></a>
+    <a class="tabs__tab" role="tab" href="#animation" id="tab-animation" aria-controls="animation" aria-selected="false">Animation <span class="tabs__soon">Soon</span></a>
+    <a class="tabs__tab" role="tab" href="#ui" id="tab-ui" aria-controls="ui" aria-selected="false">UI <span class="tabs__soon">Soon</span></a>
+    <a class="tabs__tab" role="tab" href="#modeling" id="tab-modeling" aria-controls="modeling" aria-selected="false">Modeling <span class="tabs__soon">Soon</span></a>
+   </div>
+  </nav>
+
+  <section class="panel" id="maps" role="tabpanel" aria-labelledby="tab-maps">
   <!-- One <article class="map"> per map. Everything about a map (name, facts,
        every image) lives inside its own article, so it is never unclear which
        image belongs to which map. Biggest build first. -->
@@ -91,6 +107,31 @@
            alt="A round floating sky island with pine trees and dirt paths, seen from above.">
     </figure>
   </article>
+  </section>
+
+  <section class="panel panel--soon" id="scripting" role="tabpanel" aria-labelledby="tab-scripting" hidden>
+    <p class="soon__tag">Coming soon</p>
+    <h2>Scripting</h2>
+    <p class="soon__line">Game systems written in Luau.</p>
+  </section>
+
+  <section class="panel panel--soon" id="animation" role="tabpanel" aria-labelledby="tab-animation" hidden>
+    <p class="soon__tag">Coming soon</p>
+    <h2>Animation</h2>
+    <p class="soon__line">Characters and objects in motion.</p>
+  </section>
+
+  <section class="panel panel--soon" id="ui" role="tabpanel" aria-labelledby="tab-ui" hidden>
+    <p class="soon__tag">Coming soon</p>
+    <h2>UI</h2>
+    <p class="soon__line">Menus, HUDs and shop screens.</p>
+  </section>
+
+  <section class="panel panel--soon" id="modeling" role="tabpanel" aria-labelledby="tab-modeling" hidden>
+    <p class="soon__tag">Coming soon</p>
+    <h2>Modeling</h2>
+    <p class="soon__line">3D models and props.</p>
+  </section>
 
   <!--
     NEW MAP TEMPLATE. Rules are in ../CLAUDE.md section 4.
@@ -128,7 +169,7 @@
     <div class="contact__plate" data-sc-in data-sc-stagger="60">
       <h2 class="contact__name">Ironic</h2>
       <dl class="label label--stack">
-        <div><dt>Builds</dt><dd>Roblox maps</dd></div>
+        <div><dt>Makes</dt><dd>Roblox maps, more soon</dd></div>
         <div><dt>Status</dt><dd>Open for commissions</dd></div>
         <div><dt>Discord</dt><dd>
           <button class="copy" type="button" data-copy="ironic5008">

@@ -1,18 +1,62 @@
 /* Ironic - Roblox maps. The images show as they are: no build, no reveal.
    This file only marks the map in view in the index and copies the Discord handle. */
 
+/* Tabs: one per kind of work. The address follows the tab (#maps,
+   #scripting, ...) so a link can open straight on one; a link to a single
+   map (#sky-island) opens the tab it sits in. */
 (() => {
-  /* Index: mark the map in view. */
-  const links = new Map([...document.querySelectorAll('.bar__index a')].map((a) => [a.getAttribute('href').slice(1), a]));
-  const spy = new IntersectionObserver((entries) => {
-    for (const en of entries) {
-      if (!en.isIntersecting) continue;
-      links.forEach((a) => a.removeAttribute('aria-current'));
-      const a = links.get(en.target.id);
-      if (a) a.setAttribute('aria-current', 'true');
+  const tabs = [...document.querySelectorAll('.tabs__tab')];
+  if (!tabs.length) return;
+  const panelOf = (t) => document.getElementById(t.getAttribute('aria-controls'));
+  const select = (id, scroll) => {
+    const tab = tabs.find((t) => t.getAttribute('aria-controls') === id);
+    if (!tab) return false;
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panelOf(t).hidden = !on;
+    });
+    /* On a phone the strip scrolls sideways: keep the chosen tab in view. */
+    const strip = tab.parentElement;
+    const l = tab.offsetLeft - strip.offsetLeft, r = l + tab.offsetWidth;
+    if (l < strip.scrollLeft + 24 || r > strip.scrollLeft + strip.clientWidth - 64) {
+      strip.scrollTo({ left: l - (strip.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
     }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('[data-index]').forEach((s) => spy.observe(s));
+    if (scroll) {
+      /* If the reader is further down, bring the new tab's top into view. */
+      const bar = document.querySelector('.bar').offsetHeight;
+      const strip = document.querySelector('.tabs').offsetHeight;
+      const top = panelOf(tab).getBoundingClientRect().top + scrollY - bar - strip;
+      if (scrollY > top) scrollTo({ top, behavior: 'instant' });
+    }
+    return true;
+  };
+  tabs.forEach((t, n) => {
+    t.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = t.getAttribute('aria-controls');
+      select(id, true);
+      history.replaceState(null, '', '#' + id);
+    });
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const next = tabs[(n + d + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  });
+  const fromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id || select(id)) return;
+    const el = document.getElementById(id);
+    const panel = el && el.closest('[role="tabpanel"]');
+    if (panel) { select(panel.id); el.scrollIntoView(); }
+  };
+  fromHash();
+  addEventListener('hashchange', fromHash);
 })();
 
 /* Copy the Discord handle. */
@@ -115,14 +159,12 @@ document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
     ['Blue', '#2F4BEF'], ['Red', '#C8202A'], ['Green', '#1E7A3C'],
     ['Orange', '#B8520F'], ['Purple', '#6A35C9'], ['Black', '#15171A'],
   ];
-  const icon = document.querySelector('link[rel="icon"]');
   let n = 0;
   try { n = Math.max(0, colours.findIndex(([k]) => k === localStorage.getItem('ironic-brick'))); } catch {}
   const apply = () => {
     const [label, hex] = colours[n];
     document.documentElement.style.setProperty('--sc-accent', hex);
     brick.setAttribute('aria-label', `Brick colour: ${label}. Press for the next one.`);
-    if (icon) icon.href = icon.href.replace(/fill='%23[0-9A-Fa-f]{6}'\/><\/svg>$/, `fill='%23${hex.slice(1)}'/></svg>`);
   };
   apply();
   brick.addEventListener('click', () => {

@@ -13,9 +13,11 @@
   --mono: "Geist Mono", ui-monospace, monospace;
   --bar-h: 4.25rem;
   --radius: 6px;
+  --tabs-h: 3.25rem;
+  --logo-blue: #2F4BEF;
 }
 
-html { scroll-padding-top: var(--bar-h); }
+html { scroll-padding-top: calc(var(--bar-h) + var(--tabs-h)); }
 body { background: var(--sc-canvas); color: var(--sc-ink); }
 
 .sr {
@@ -31,23 +33,77 @@ body { background: var(--sc-canvas); color: var(--sc-ink); }
   padding-inline: var(--sc-gutter);
   background: color-mix(in oklab, var(--sc-canvas) 94%, transparent);
 }
-.bar__mark { margin: 0; font-size: var(--sc-t-base); font-weight: 600; letter-spacing: var(--sc-track-snug); white-space: nowrap; }
-.bar__mark a { color: inherit; text-decoration: none; }
+.bar__id { display: flex; align-items: center; gap: var(--sc-3); color: inherit; text-decoration: none; min-width: 0; }
+/* The logo: Ironic's picture in a blue square. */
+.logo {
+  flex: none; width: 2.5rem; height: 2.5rem; padding: 3px; box-sizing: border-box;
+  background: var(--logo-blue); border-radius: 9px;
+  box-shadow: 0 1px 2px rgb(21 23 26 / 0.18);
+}
+.logo img { display: block; width: 100%; height: 100%; border-radius: 6px; object-fit: cover; }
+.bar__mark { font-size: var(--sc-t-base); letter-spacing: var(--sc-track-snug); white-space: nowrap; }
+.bar__mark strong { font-weight: 600; }
 .bar__mark span { font-weight: 400; color: var(--sc-ink-soft); margin-inline-start: var(--sc-2); }
-.bar__index { display: flex; gap: clamp(0.9rem, 2.4vw, 2rem); }
-.bar__index a {
+.bar__end { display: flex; align-items: center; gap: var(--sc-5); }
+.bar__link {
   font-family: var(--mono); font-size: var(--sc-t-xs); color: var(--sc-ink-soft);
-  text-decoration: none; padding-block: var(--sc-2); position: relative;
+  text-decoration: none; padding-block: var(--sc-2);
   transition: color 160ms var(--sc-ease-out);
 }
-.bar__index a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0.2rem; height: 1px;
-  background: currentColor; transform: scaleX(0); transform-origin: left;
-  transition: transform 220ms var(--sc-ease-out);
+@media (hover: hover) and (pointer: fine) { .bar__link:hover { color: var(--sc-ink); } }
+
+/* ---------- tabs: one per kind of work ---------- */
+main { padding-top: var(--bar-h); }
+.tabs {
+  position: sticky; top: var(--bar-h); z-index: 15;
+  background: color-mix(in oklab, var(--sc-canvas) 96%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--sc-ink) 12%, transparent);
 }
-.bar__index a[aria-current="true"] { color: var(--sc-ink); }
-.bar__index a[aria-current="true"]::after { transform: scaleX(1); }
-@media (hover: hover) and (pointer: fine) { .bar__index a:hover { color: var(--sc-ink); } }
+.tabs__list {
+  height: var(--tabs-h); box-sizing: border-box;
+  display: flex; align-items: stretch; gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-inline: max(var(--sc-gutter), calc((100vw - 84rem) / 2));
+  overflow-x: auto; scrollbar-width: none;
+}
+.tabs__list::-webkit-scrollbar { display: none; }
+.tabs__tab {
+  flex: none; display: inline-flex; align-items: center; gap: var(--sc-2);
+  font-size: var(--sc-t-sm); font-weight: 500; color: var(--sc-ink-soft);
+  text-decoration: none; white-space: nowrap;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: color 160ms var(--sc-ease-out), box-shadow 200ms var(--sc-ease-out);
+}
+.tabs__tab[aria-selected="true"] { color: var(--sc-ink); box-shadow: inset 0 -2px 0 var(--sc-accent); }
+@media (hover: hover) and (pointer: fine) { .tabs__tab:hover { color: var(--sc-ink); } }
+.tabs__n { font-family: var(--mono); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); font-variant-numeric: tabular-nums; }
+.tabs__soon {
+  font-family: var(--mono); font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--sc-ink-soft); padding: 0.15rem 0.4rem; border-radius: 3px;
+  border: 1px solid color-mix(in oklab, var(--sc-ink) 18%, transparent);
+}
+
+/* ---------- a panel that is still empty: a bare baseplate ---------- */
+.panel--soon {
+  max-width: 84rem; margin: var(--sc-6) auto 0; box-sizing: border-box;
+  width: calc(100% - 2 * var(--sc-gutter));
+  min-height: 52svh; padding: clamp(1.5rem, 5vw, 4rem);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  border-radius: var(--radius);
+  background-color: var(--sc-surface);
+  background-image: radial-gradient(circle at center, color-mix(in oklab, var(--sc-ink) 9%, transparent) 0 4px, transparent 4.5px);
+  background-size: 28px 28px; background-position: 14px 14px;
+}
+.panel--soon[hidden] { display: none; }
+.soon__tag {
+  align-self: flex-start; margin: 0 0 var(--sc-4);
+  font-family: var(--mono); font-size: var(--sc-t-xs); text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--sc-accent-ink); background: var(--sc-accent); padding: 0.3rem 0.6rem; border-radius: 4px;
+}
+.panel--soon h2 {
+  margin: 0; font-size: var(--sc-t-3xl); font-weight: 600;
+  letter-spacing: var(--sc-track-tight); line-height: 0.98;
+}
+.panel--soon .soon__line { margin: var(--sc-3) 0 0; color: var(--sc-ink-soft); font-size: var(--sc-t-base); }
 
 /* ---------- a map: one block holds its name, facts and every image ---------- */
 .map {
@@ -56,7 +112,7 @@ body { background: var(--sc-canvas); color: var(--sc-ink); }
   box-sizing: content-box;
 }
 .map + .map { margin-top: var(--sc-section); }
-.map:first-of-type { padding-top: calc(var(--bar-h) + var(--sc-4)); }
+.map:first-of-type { padding-top: var(--sc-6); }
 
 /* The rule above the name is what ties a map's pictures together. */
 .map__head {
@@ -150,7 +206,6 @@ a:focus-visible, button:focus-visible {
 }
 
 /* ---------- the brick: one playful touch, never on the images ---------- */
-.bar__id { display: flex; align-items: center; gap: var(--sc-3); }
 .brick {
   width: 1.75rem; height: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer;
   border-radius: 5px; flex: none;
@@ -217,8 +272,11 @@ html:has(.viewer[open]) { overflow: hidden; }
 @media (max-width: 700px) {
   .bar__id { gap: var(--sc-2); }
   .brick { width: 1.5rem; height: 1.5rem; }
-  .bar__index { gap: 0.8rem; }
-  .bar__index a { white-space: nowrap; }
+  .bar__end { gap: var(--sc-4); }
+  /* The tab strip scrolls sideways; fade its edge so the rest reads as "more". */
+  .tabs__list { gap: 1.25rem; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+          mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); padding-inline-end: 2.5rem; }
+  .logo { width: 2.25rem; height: 2.25rem; }
   /* Portrait phones: show the picture big and let it pan sideways. */
   .viewer__fig { overflow-x: auto; place-items: center start; padding-inline: 0; overscroll-behavior: contain; }
   .viewer__fig img { height: min(62dvh, 1080px); max-height: none; max-width: none; border-radius: 0; }

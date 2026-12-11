@@ -1,5 +1,6 @@
 /* Ironic - Roblox maps. The images show as they are: no build, no reveal.
-   This file only marks the map in view in the index and copies the Discord handle. */
+   A small or round map may turn in a slow loop instead (video.spin): it plays
+   only while on screen, and readers who ask for less motion get the still. */
 
 /* Tabs: one per kind of work. The address follows the tab (#maps,
    #scripting, ...) so a link can open straight on one; a link to a single
@@ -69,6 +70,29 @@ document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
   });
 });
 
+/* Spin loops: play while in view, pause when not. Reduced motion: the sharp still. */
+(() => {
+  const vids = [...document.querySelectorAll('video.spin')];
+  if (!vids.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    vids.forEach((v) => {
+      const im = new Image(2560, 1440);
+      im.src = v.dataset.full;
+      im.alt = v.getAttribute('aria-label');
+      im.loading = 'lazy';
+      v.replaceWith(im);
+    });
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach((v) => io.observe(v));
+})();
+
 /* Viewer: click any map image to see it whole. Arrows step through the
    pictures of the same map; Esc, the close button or a click outside closes. */
 (() => {
@@ -97,8 +121,9 @@ document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
 
   const show = () => {
     const src = set[i];
-    img.src = src.currentSrc || src.src;
-    img.alt = src.alt;
+    const isVid = src.tagName === 'VIDEO';
+    img.src = isVid ? src.dataset.full : (src.currentSrc || src.src);
+    img.alt = isVid ? src.getAttribute('aria-label') : src.alt;
     const fc = src.closest('figure').querySelector('figcaption');
     cap.textContent = fc ? fc.textContent : '';
     pos.textContent = set.length > 1 ? `${i + 1} / ${set.length}` : '';
@@ -109,13 +134,13 @@ document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
   const step = (d) => { if (set.length > 1) { i = (i + d + set.length) % set.length; show(); } };
 
   document.querySelectorAll('.map').forEach((map) => {
-    const imgs = [...map.querySelectorAll('figure img')];
+    const imgs = [...map.querySelectorAll('figure img, figure video')];
     const title = map.querySelector('h2').textContent;
     imgs.forEach((im, n) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'zoom';
-      btn.setAttribute('aria-label', `View full size: ${im.alt}`);
+      btn.setAttribute('aria-label', `View full size: ${im.alt || im.getAttribute('aria-label')}`);
       im.replaceWith(btn);
       btn.append(im);
       btn.addEventListener('click', () => {

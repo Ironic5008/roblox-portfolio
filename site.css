@@ -139,6 +139,11 @@ main { padding-top: var(--bar-h); }
   border-radius: var(--radius); background: var(--sc-surface);
 }
 .map__main img { box-shadow: var(--sc-e2); }
+/* A small or round map can turn in a slow loop instead of a still (Ironic, 2026-12-11). */
+.map video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: var(--radius); background: var(--sc-surface); box-shadow: var(--sc-e2);
+}
 
 /* More views sit tight under the main shot, inside the same block. */
 .map__more {

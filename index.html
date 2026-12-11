@@ -103,8 +103,9 @@
       </dl>
     </header>
     <figure class="map__main">
-      <img src="maps/sky-island/1.webp" width="2560" height="1440" loading="lazy"
-           alt="A round floating sky island with stacked pine trees, winding dirt paths and patchwork grass plates, seen from above against the sky.">
+      <video class="spin" src="maps/sky-island/spin.mp4" poster="maps/sky-island/spin-poster.webp"
+             width="1424" height="800" muted loop playsinline preload="none" data-full="maps/sky-island/1.webp"
+             aria-label="A round floating sky island with stacked pine trees, winding dirt paths and patchwork grass plates, turning slowly against the sky."></video>
     </figure>
   </article>
   </section>
@@ -141,6 +142,11 @@
       Big build: 2 more images in map__more (3 in all). Huge: up to 3 more (4 in all, never more).
     - Real numbers only (parts, size). No number, leave the row out.
     - No animation on images. They just show.
+    - Exception: a small or round map can turn in a slow seamless loop instead of the main
+      image (CLAUDE.md section 4, recipe in ../tools/README.md). Swap the main <img> for:
+      <video class="spin" src="maps/SLUG/spin.mp4" poster="maps/SLUG/spin-poster.webp" width="W" height="H"
+             muted loop playsinline preload="none" data-full="maps/SLUG/1.webp" aria-label="What it shows."></video>
+      Keep 1.webp: it is the sharp still for the viewer and for reduced motion.
 
   <article class="map" id="SLUG" data-index aria-labelledby="SLUG-name">
     <header class="map__head">

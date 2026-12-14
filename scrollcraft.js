@@ -289,6 +289,7 @@
     var vh = innerHeight, vw = innerWidth;
     var y = 0, needsLayout = true;
     var progressBar = root.querySelector('[data-sc-progress]');
+    var progressByCss = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
     var docEl = document.documentElement;
 
     // One rate for the page, overridable per clip. Read from the mount root, the
@@ -936,7 +937,9 @@
         docEl.style.setProperty('--sc-canvas', mixColor(driftB.rgb, driftA.rgb, driftT));
       }
 
-      if (progressBar) {
+      // Skipped where site.css runs the line as a scroll-driven animation:
+      // reading scrollHeight here every frame forces a layout for nothing.
+      if (progressBar && !progressByCss) {
         var max = Math.max(document.body.scrollHeight - vh, 1);
         progressBar.style.transform = 'scaleX(' + clamp01(y / max).toFixed(4) + ')';
       }

@@ -47,7 +47,7 @@
     <a class="tabs__tab" role="tab" href="#maps" id="tab-maps" aria-controls="maps" aria-selected="true">Maps <span class="tabs__n">2</span></a>
     <a class="tabs__tab" role="tab" href="#scripting" id="tab-scripting" aria-controls="scripting" aria-selected="false">Scripting <span class="tabs__soon">Soon</span></a>
     <a class="tabs__tab" role="tab" href="#animation" id="tab-animation" aria-controls="animation" aria-selected="false">Animation <span class="tabs__n">5</span></a>
-    <a class="tabs__tab" role="tab" href="#ui" id="tab-ui" aria-controls="ui" aria-selected="false">UI <span class="tabs__soon">Soon</span></a>
+    <a class="tabs__tab" role="tab" href="#ui" id="tab-ui" aria-controls="ui" aria-selected="false">UI <span class="tabs__n">1</span></a>
     <a class="tabs__tab" role="tab" href="#modeling" id="tab-modeling" aria-controls="modeling" aria-selected="false">Modeling <span class="tabs__n">3</span></a>
    </div>
   </nav>
@@ -216,10 +216,36 @@
   </article>
   </section>
 
-  <section class="panel panel--soon" id="ui" role="tabpanel" aria-labelledby="tab-ui" hidden>
-    <p class="soon__tag">Coming soon</p>
-    <h2>UI</h2>
-    <p class="soon__line">Menus, HUDs and shop screens.</p>
+  <section class="panel" id="ui" role="tabpanel" aria-labelledby="tab-ui" hidden>
+
+  <!-- ============ UI: Raid HUD ============ -->
+  <article class="map" id="raid-hud" data-index aria-labelledby="raid-hud-name">
+    <header class="map__head">
+      <h2 id="raid-hud-name">Raid HUD</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Game HUD</dd></div>
+        <div><dt>Screens</dt><dd>Tablet and phone</dd></div>
+        <div><dt>Icons</dt><dd>17, original set</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <img src="ui/raid-hud/1.webp" width="1386" height="1080"
+           alt="A game screen during a boss raid: a red raid timer and boss health bar at the top, energy and power panels on the left, and round Attack, Fire, Frost and Storm buttons at the bottom right, over a giant boss under a crimson sky.">
+    </figure>
+    <div class="map__more map__more--whole">
+      <figure>
+        <img src="ui/raid-hud/2.webp" width="1254" height="576" loading="lazy"
+             alt="The raid screen on a phone, with smaller panels, a thumbstick at the bottom left and the buttons at the bottom right.">
+        <figcaption>The raid, on a phone.</figcaption>
+      </figure>
+      <figure>
+        <img src="ui/raid-hud/3.webp" width="1254" height="576" loading="lazy"
+             alt="The same screen on a phone before the raid: the timer counts down and names the next boss, under a blue sky.">
+        <figcaption>Counting down, on a phone.</figcaption>
+      </figure>
+    </div>
+  </article>
   </section>
 
   <section class="panel" id="modeling" role="tabpanel" aria-labelledby="tab-modeling" hidden>

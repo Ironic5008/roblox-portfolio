@@ -48,7 +48,7 @@
     <a class="tabs__tab" role="tab" href="#scripting" id="tab-scripting" aria-controls="scripting" aria-selected="false">Scripting <span class="tabs__soon">Soon</span></a>
     <a class="tabs__tab" role="tab" href="#animation" id="tab-animation" aria-controls="animation" aria-selected="false">Animation <span class="tabs__n">4</span></a>
     <a class="tabs__tab" role="tab" href="#ui" id="tab-ui" aria-controls="ui" aria-selected="false">UI <span class="tabs__soon">Soon</span></a>
-    <a class="tabs__tab" role="tab" href="#modeling" id="tab-modeling" aria-controls="modeling" aria-selected="false">Modeling <span class="tabs__soon">Soon</span></a>
+    <a class="tabs__tab" role="tab" href="#modeling" id="tab-modeling" aria-controls="modeling" aria-selected="false">Modeling <span class="tabs__n">2</span></a>
    </div>
   </nav>
 
@@ -124,7 +124,7 @@
       <h2 id="ruin-walk-name">The Ruin walks</h2>
       <dl class="map__facts">
         <div><dt>Type</dt><dd>Walk cycle</dd></div>
-        <div><dt>Rig</dt><dd>250 parts, code-driven</dd></div>
+        <div><dt>Rig</dt><dd>256 parts, code-driven</dd></div>
         <div><dt>Height</dt><dd>24 studs</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
       </dl>
@@ -142,7 +142,7 @@
       <h2 id="ruin-assemble-name">The Ruin assembles</h2>
       <dl class="map__facts">
         <div><dt>Type</dt><dd>Boss entrance</dd></div>
-        <div><dt>Rig</dt><dd>250 parts, code-driven</dd></div>
+        <div><dt>Rig</dt><dd>256 parts, code-driven</dd></div>
         <div><dt>Height</dt><dd>24 studs</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
       </dl>
@@ -160,7 +160,7 @@
       <h2 id="ruin-stomp-name">The Ruin stomps</h2>
       <dl class="map__facts">
         <div><dt>Type</dt><dd>Boss attack</dd></div>
-        <div><dt>Rig</dt><dd>250 parts, code-driven</dd></div>
+        <div><dt>Rig</dt><dd>256 parts, code-driven</dd></div>
         <div><dt>Height</dt><dd>24 studs</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
       </dl>
@@ -204,10 +204,43 @@
     <p class="soon__line">Menus, HUDs and shop screens.</p>
   </section>
 
-  <section class="panel panel--soon" id="modeling" role="tabpanel" aria-labelledby="tab-modeling" hidden>
-    <p class="soon__tag">Coming soon</p>
-    <h2>Modeling</h2>
-    <p class="soon__line">3D models and props.</p>
+  <section class="panel" id="modeling" role="tabpanel" aria-labelledby="tab-modeling" hidden>
+
+  <!-- ============ MODEL: The Ruin ============ -->
+  <article class="map" id="model-the-ruin" data-index aria-labelledby="model-the-ruin-name">
+    <header class="map__head">
+      <h2 id="model-the-ruin-name">The Ruin</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Boss character</dd></div>
+        <div><dt>Parts</dt><dd>256</dd></div>
+        <div><dt>Height</dt><dd>24 studs</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="spin" src="modeling/the-ruin/spin.mp4" poster="modeling/the-ruin/spin-poster.webp"
+             width="1424" height="800" muted loop playsinline preload="none" data-full="modeling/the-ruin/1.webp"
+             aria-label="A giant boss built from black crystal blocks and shards, with glowing red cracks and a broken floating crown, turning slowly."></video>
+    </figure>
+  </article>
+
+  <!-- ============ MODEL: Shard Drone ============ -->
+  <article class="map" id="model-shard-drone" data-index aria-labelledby="model-shard-drone-name">
+    <header class="map__head">
+      <h2 id="model-shard-drone-name">Shard Drone</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Enemy drone</dd></div>
+        <div><dt>Parts</dt><dd>22</dd></div>
+        <div><dt>Height</dt><dd>3.6 studs</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="spin" src="modeling/shard-drone/spin.mp4" poster="modeling/shard-drone/spin-poster.webp"
+             width="1424" height="800" muted loop playsinline preload="none" data-full="modeling/shard-drone/1.webp"
+             aria-label="A small hovering drone shaped like a dark crystal shard with a glowing red eye slit and ember-tipped fins, turning slowly."></video>
+    </figure>
+  </article>
   </section>
 
   <!--

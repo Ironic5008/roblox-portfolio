@@ -46,7 +46,7 @@
    <div class="tabs__list" role="tablist">
     <a class="tabs__tab" role="tab" href="#maps" id="tab-maps" aria-controls="maps" aria-selected="true">Maps <span class="tabs__n">2</span></a>
     <a class="tabs__tab" role="tab" href="#scripting" id="tab-scripting" aria-controls="scripting" aria-selected="false">Scripting <span class="tabs__soon">Soon</span></a>
-    <a class="tabs__tab" role="tab" href="#animation" id="tab-animation" aria-controls="animation" aria-selected="false">Animation <span class="tabs__soon">Soon</span></a>
+    <a class="tabs__tab" role="tab" href="#animation" id="tab-animation" aria-controls="animation" aria-selected="false">Animation <span class="tabs__n">3</span></a>
     <a class="tabs__tab" role="tab" href="#ui" id="tab-ui" aria-controls="ui" aria-selected="false">UI <span class="tabs__soon">Soon</span></a>
     <a class="tabs__tab" role="tab" href="#modeling" id="tab-modeling" aria-controls="modeling" aria-selected="false">Modeling <span class="tabs__soon">Soon</span></a>
    </div>
@@ -116,10 +116,61 @@
     <p class="soon__line">Game systems written in Luau.</p>
   </section>
 
-  <section class="panel panel--soon" id="animation" role="tabpanel" aria-labelledby="tab-animation" hidden>
-    <p class="soon__tag">Coming soon</p>
-    <h2>Animation</h2>
-    <p class="soon__line">Characters and objects in motion.</p>
+  <section class="panel" id="animation" role="tabpanel" aria-labelledby="tab-animation" hidden>
+
+  <!-- ============ ANIMATION: The Ruin walks ============ -->
+  <article class="map" id="ruin-walk" data-index aria-labelledby="ruin-walk-name">
+    <header class="map__head">
+      <h2 id="ruin-walk-name">The Ruin walks</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Walk cycle</dd></div>
+        <div><dt>Rig</dt><dd>250 parts, code-driven</dd></div>
+        <div><dt>Height</dt><dd>24 studs</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="spin" src="animation/ruin-walk/loop.mp4" poster="animation/ruin-walk/poster.webp"
+             width="1424" height="800" muted loop playsinline preload="none" data-full="animation/ruin-walk/1.webp"
+             aria-label="A giant boss of black crystal with glowing red cracks strides forward under a crimson sky, towering over a row of small figures."></video>
+    </figure>
+  </article>
+
+  <!-- ============ ANIMATION: The Ruin assembles ============ -->
+  <article class="map" id="ruin-assemble" data-index aria-labelledby="ruin-assemble-name">
+    <header class="map__head">
+      <h2 id="ruin-assemble-name">The Ruin assembles</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Boss entrance</dd></div>
+        <div><dt>Rig</dt><dd>250 parts, code-driven</dd></div>
+        <div><dt>Height</dt><dd>24 studs</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="spin" src="animation/ruin-assemble/loop.mp4" poster="animation/ruin-assemble/poster.webp"
+             width="1424" height="800" muted loop playsinline preload="none" data-full="animation/ruin-assemble/1.webp"
+             aria-label="A crimson beam comes down, then black crystal pieces fly in and build a giant boss from the feet up, its cracks glowing red."></video>
+    </figure>
+  </article>
+
+  <!-- ============ ANIMATION: The Ruin stomps ============ -->
+  <article class="map" id="ruin-stomp" data-index aria-labelledby="ruin-stomp-name">
+    <header class="map__head">
+      <h2 id="ruin-stomp-name">The Ruin stomps</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Boss attack</dd></div>
+        <div><dt>Rig</dt><dd>250 parts, code-driven</dd></div>
+        <div><dt>Height</dt><dd>24 studs</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="spin" src="animation/ruin-stomp/loop.mp4" poster="animation/ruin-stomp/poster.webp"
+             width="1424" height="800" muted loop playsinline preload="none" data-full="animation/ruin-stomp/1.webp"
+             aria-label="The giant boss spreads its arms and lifts a foot while a red warning ring fills on the ground, then stomps and sends cracks of light outward."></video>
+    </figure>
+  </article>
   </section>
 
   <section class="panel panel--soon" id="ui" role="tabpanel" aria-labelledby="tab-ui" hidden>

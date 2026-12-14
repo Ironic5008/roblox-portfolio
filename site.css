@@ -155,6 +155,7 @@ main { padding-top: var(--bar-h); }
 .map__more:has(> figure:nth-child(2)) img { aspect-ratio: 16 / 9; object-fit: cover; }
 /* UI screens are shown whole: the edges are where a HUD lives, so no cropping. */
 .map__more.map__more--whole figure img { aspect-ratio: auto; object-fit: contain; }
+.map video.spin--whole { object-fit: contain; }
 .map figcaption {
   margin-top: var(--sc-2);
   font-family: var(--mono); font-size: var(--sc-t-xs); color: var(--sc-ink-soft);

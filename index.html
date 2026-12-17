@@ -44,7 +44,7 @@
        work and swap the Soon tag for the count. -->
   <nav class="tabs" aria-label="Kind of work">
    <div class="tabs__list" role="tablist">
-    <a class="tabs__tab" role="tab" href="#maps" id="tab-maps" aria-controls="maps" aria-selected="true">Maps <span class="tabs__n">4</span></a>
+    <a class="tabs__tab" role="tab" href="#maps" id="tab-maps" aria-controls="maps" aria-selected="true">Maps <span class="tabs__n">5</span></a>
     <a class="tabs__tab" role="tab" href="#scripting" id="tab-scripting" aria-controls="scripting" aria-selected="false">Scripting <span class="tabs__soon">Soon</span></a>
     <a class="tabs__tab" role="tab" href="#animation" id="tab-animation" aria-controls="animation" aria-selected="false">Animation <span class="tabs__n">6</span></a>
     <a class="tabs__tab" role="tab" href="#ui" id="tab-ui" aria-controls="ui" aria-selected="false">UI <span class="tabs__n">1</span></a>
@@ -56,6 +56,40 @@
   <!-- One <article class="map"> per map. Everything about a map (name, facts,
        every image) lives inside its own article, so it is never unclear which
        image belongs to which map. Biggest build first. -->
+
+  <!-- ============ MAP: Castle of Roses (huge build: four images) ============ -->
+  <article class="map" id="castle-of-roses" data-index aria-labelledby="castle-of-roses-name">
+    <header class="map__head">
+      <h2 id="castle-of-roses-name">Castle of Roses</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Fantasy castle</dd></div>
+        <div><dt>Size</dt><dd>2,600 × 2,600 studs</dd></div>
+        <div><dt>Parts</dt><dd>99,080</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <img src="maps/castle-of-roses/1.webp" width="2560" height="1440"
+           alt="A white stone castle seen from the air at sunset: three ring walls with round towers, a hedge maze between the walls, a keep of green spires, a village at the gate, and a lake and snowy mountains behind.">
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/castle-of-roses/2.webp" width="2560" height="1440" loading="lazy"
+             alt="The castle from above the south road at sunset: a cypress avenue leads to the lit gatehouse, village houses with red roofs stand on the right, and green spires rise against an orange sky.">
+        <figcaption>The gate road and the village.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/castle-of-roses/3.webp" width="2560" height="1440" loading="lazy"
+             alt="The keep up close: a great hall with a red roof and tall windows, ringed by round towers with green cone roofs, with mountains and an orange sky behind.">
+        <figcaption>The keep and its seven spires.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/castle-of-roses/4.webp" width="2560" height="1440" loading="lazy"
+             alt="A rose garden under the castle's inner wall: a gazebo in a wheel of rose beds, a pergola walk and a white fountain, with towers above.">
+        <figcaption>The rose garden, below the keep.</figcaption>
+      </figure>
+    </div>
+  </article>
 
   <!-- ============ MAP: Become the Boss Fight, Hub and Fire district (huge build: four images) ============ -->
   <article class="map" id="become-the-boss-fight" data-index aria-labelledby="become-the-boss-fight-name">

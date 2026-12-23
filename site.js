@@ -70,12 +70,15 @@ document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
   });
 });
 
-/* Spin loops: play while in view, pause when not. Reduced motion: the sharp still. */
+/* Spin loops and showcase reels: play while in view, pause when not. No sound.
+   Reduced motion: a spin loop becomes its sharp still; a reel stays on its
+   poster frame and gets the browser's own controls instead. */
 (() => {
-  const vids = [...document.querySelectorAll('video.spin')];
+  const vids = [...document.querySelectorAll('video.spin, video.reel')];
   if (!vids.length) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     vids.forEach((v) => {
+      if (v.classList.contains('reel')) { v.controls = true; return; }
       const im = new Image(2560, 1440);
       im.src = v.dataset.full;
       im.alt = v.getAttribute('aria-label');
@@ -86,7 +89,7 @@ document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
   }
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) e.target.play().catch(() => {});
+      if (e.isIntersecting) { e.target.muted = true; e.target.play().catch(() => {}); }
       else e.target.pause();
     });
   }, { threshold: 0.25 });
@@ -134,7 +137,8 @@ document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
   const step = (d) => { if (set.length > 1) { i = (i + d + set.length) % set.length; show(); } };
 
   document.querySelectorAll('.map').forEach((map) => {
-    /* A showcase reel (video.reel) keeps its own controls: it is not part of the viewer. */
+    /* A showcase reel (video.reel) loops by itself and is not part of the viewer:
+       its stills right under it are. */
     const imgs = [...map.querySelectorAll('figure img, figure video.spin')];
     const title = map.querySelector('h2').textContent;
     imgs.forEach((im, n) => {

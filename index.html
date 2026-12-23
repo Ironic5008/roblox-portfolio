@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="scrollcraft.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=20261223b">
 </head>
 <body>
 
@@ -70,7 +70,7 @@
     </header>
     <figure class="map__main">
       <video class="reel" src="maps/highgarden-castle/reel.mp4" poster="maps/highgarden-castle/reel-poster.webp"
-             width="1280" height="720" controls playsinline preload="none"
+             width="1280" height="720" muted loop playsinline preload="none"
              aria-label="A video tour of a white stone castle: the ring walls from the air, the fountain garden, the gatehouse, the great hall, sunset over the towers and the lit windows at night."></video>
       <figcaption>Showcase reel, 43 seconds. No sound.</figcaption>
     </figure>
@@ -106,7 +106,7 @@
     </header>
     <figure class="map__main">
       <video class="reel" src="maps/alpine-village/reel.mp4" poster="maps/alpine-village/reel-poster.webp"
-             width="1280" height="720" controls playsinline preload="none"
+             width="1280" height="720" muted loop playsinline preload="none"
              aria-label="A video tour of a snowy Alpine ski village: the village under the peaks, the main street, a ski lift, a lodge room with a fireplace, and the lit street and Christmas tree at night in falling snow."></video>
       <figcaption>Showcase reel, 46 seconds. No sound.</figcaption>
     </figure>
@@ -142,7 +142,7 @@
     </header>
     <figure class="map__main">
       <video class="reel" src="maps/harbour-town/reel.mp4" poster="maps/harbour-town/reel-poster.webp"
-             width="1280" height="720" controls playsinline preload="none"
+             width="1280" height="720" muted loop playsinline preload="none"
              aria-label="A video tour of a Mediterranean harbour town: tall coloured houses around the bay, the quay and its cafes, the church, the lighthouse at golden hour, and the harbour lit up at night."></video>
       <figcaption>Showcase reel, 45 seconds. No sound.</figcaption>
     </figure>
@@ -178,7 +178,7 @@
     </header>
     <figure class="map__main">
       <video class="reel" src="maps/main-street/reel.mp4" poster="maps/main-street/reel-poster.webp"
-             width="1280" height="720" controls playsinline preload="none"
+             width="1280" height="720" muted loop playsinline preload="none"
              aria-label="A video tour of a 1950s American main street: the town from the air, the cinema, the diner counter, the hotel and the fountain square, then golden hour and the neon signs at night."></video>
       <figcaption>Showcase reel, 44 seconds. No sound.</figcaption>
     </figure>
@@ -214,7 +214,7 @@
     </header>
     <figure class="map__main">
       <video class="reel" src="maps/mount-vernon/reel.mp4" poster="maps/mount-vernon/reel-poster.webp"
-             width="1280" height="720" controls playsinline preload="none"
+             width="1280" height="720" muted loop playsinline preload="none"
              aria-label="A video tour of a white Georgian mansion with a red roof: the grounds from the air, the front and its curved arcades, the entrance hall, the long porch at sunset and the dining room at night."></video>
       <figcaption>Showcase reel, 44 seconds. No sound.</figcaption>
     </figure>
@@ -581,9 +581,10 @@
       Keep 1.webp: it is the sharp still for the viewer and for reduced motion.
     - A map with a showcase reel shows the reel as its main media, with its stills under it:
       <video class="reel" src="maps/SLUG/reel.mp4" poster="maps/SLUG/reel-poster.webp" width="1280" height="720"
-             controls playsinline preload="none" aria-label="What the reel shows."></video>
+             muted loop playsinline preload="none" aria-label="What the reel shows."></video>
       <figcaption>Showcase reel, NN seconds. No sound.</figcaption>
-      It never plays by itself: the viewer presses play. The file is the 720p copy, under 10 MB.
+      It loops with no sound while it is on screen and stops when it is not (site.js), like a spin loop
+      (Ironic, 2026-12-23). The file is the 720p copy, under 10 MB.
 
   <article class="map" id="SLUG" data-index aria-labelledby="SLUG-name">
     <header class="map__head">
@@ -630,6 +631,6 @@
 
 <script src="scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body);</script>
-<script src="site.js"></script>
+<script src="site.js?v=20261223b"></script>
 </body>
 </html>

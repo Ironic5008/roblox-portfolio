@@ -4,7 +4,7 @@
 
 /* Tabs: one per kind of work. The address follows the tab (#maps,
    #scripting, ...) so a link can open straight on one; a link to a single
-   map (#sky-island) opens the tab it sits in. */
+   map (#main-street) opens the tab it sits in. */
 (() => {
   const tabs = [...document.querySelectorAll('.tabs__tab')];
   if (!tabs.length) return;

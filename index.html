@@ -44,7 +44,7 @@
        work and swap the Soon tag for the count. -->
   <nav class="tabs" aria-label="Kind of work">
    <div class="tabs__list" role="tablist">
-    <a class="tabs__tab" role="tab" href="#maps" id="tab-maps" aria-controls="maps" aria-selected="true">Maps <span class="tabs__n">5</span></a>
+    <a class="tabs__tab" role="tab" href="#maps" id="tab-maps" aria-controls="maps" aria-selected="true">Maps <span class="tabs__n">9</span></a>
     <a class="tabs__tab" role="tab" href="#scripting" id="tab-scripting" aria-controls="scripting" aria-selected="false">Scripting <span class="tabs__soon">Soon</span></a>
     <a class="tabs__tab" role="tab" href="#animation" id="tab-animation" aria-controls="animation" aria-selected="false">Animation <span class="tabs__n">6</span></a>
     <a class="tabs__tab" role="tab" href="#ui" id="tab-ui" aria-controls="ui" aria-selected="false">UI <span class="tabs__n">1</span></a>
@@ -57,36 +57,182 @@
        every image) lives inside its own article, so it is never unclear which
        image belongs to which map. Biggest build first. -->
 
-  <!-- ============ MAP: Highgarden Castle (huge build: four images) ============ -->
+  <!-- ============ MAP: Highgarden Castle (huge build: a showcase reel and three images) ============ -->
   <article class="map" id="highgarden-castle" data-index aria-labelledby="highgarden-castle-name">
     <header class="map__head">
       <h2 id="highgarden-castle-name">Highgarden Castle</h2>
       <dl class="map__facts">
         <div><dt>Type</dt><dd>Fantasy castle</dd></div>
         <div><dt>Size</dt><dd>2,600 × 2,600 studs</dd></div>
-        <div><dt>Parts</dt><dd>99,080</dd></div>
+        <div><dt>Parts</dt><dd>96,623</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
       </dl>
     </header>
     <figure class="map__main">
-      <img src="maps/highgarden-castle/1.webp" width="2560" height="1440"
-           alt="A white stone castle seen from the air at sunset: three ring walls with round towers, a hedge maze between the walls, a keep of green spires, a village at the gate, and a lake and snowy mountains behind.">
+      <video class="reel" src="maps/highgarden-castle/reel.mp4" poster="maps/highgarden-castle/reel-poster.webp"
+             width="1280" height="720" controls playsinline preload="none"
+             aria-label="A video tour of a white stone castle: the ring walls from the air, the fountain garden, the gatehouse, the great hall, sunset over the towers and the lit windows at night."></video>
+      <figcaption>Showcase reel, 43 seconds. No sound.</figcaption>
     </figure>
     <div class="map__more">
       <figure>
+        <img src="maps/highgarden-castle/1.webp" width="2560" height="1440" loading="lazy"
+             alt="The castle from the air at sunset: ring walls with round towers, gardens between the walls, a keep of dark green spires, and a lake and mountains under an orange sky.">
+        <figcaption>The castle at sunset.</figcaption>
+      </figure>
+      <figure>
         <img src="maps/highgarden-castle/2.webp" width="2560" height="1440" loading="lazy"
-             alt="The castle from above the south road at sunset: a cypress avenue leads to the lit gatehouse, village houses with red roofs stand on the right, and green spires rise against an orange sky.">
-        <figcaption>The gate road and the village.</figcaption>
+             alt="A white stone fountain in a paved court below the great hall, with a row of tall pointed windows, a red roof and an arcade of lantern-lit arches behind it.">
+        <figcaption>The fountain court, below the hall.</figcaption>
       </figure>
       <figure>
         <img src="maps/highgarden-castle/3.webp" width="2560" height="1440" loading="lazy"
-             alt="The keep up close: a great hall with a red roof and tall windows, ringed by round towers with green cone roofs, with mountains and an orange sky behind.">
-        <figcaption>The keep and its seven spires.</figcaption>
+             alt="The great hall at night: tall pointed windows glow yellow above a balcony, and lanterns light the arcade and the stairs below.">
+        <figcaption>The great hall at night.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ============ MAP: Alpine Ski Village (big build: a showcase reel and three images) ============ -->
+  <article class="map" id="alpine-village" data-index aria-labelledby="alpine-village-name">
+    <header class="map__head">
+      <h2 id="alpine-village-name">Alpine Ski Village</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Ski village</dd></div>
+        <div><dt>Size</dt><dd>500 × 400 studs</dd></div>
+        <div><dt>Parts</dt><dd>63,014</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="reel" src="maps/alpine-village/reel.mp4" poster="maps/alpine-village/reel-poster.webp"
+             width="1280" height="720" controls playsinline preload="none"
+             aria-label="A video tour of a snowy Alpine ski village: the village under the peaks, the main street, a ski lift, a lodge room with a fireplace, and the lit street and Christmas tree at night in falling snow."></video>
+      <figcaption>Showcase reel, 46 seconds. No sound.</figcaption>
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/alpine-village/1.webp" width="2560" height="1440" loading="lazy"
+             alt="A snowy village street by day: timber chalets with green shutters, a string of coloured lights across the lane, snow banks and ski racks, with a white peak behind.">
+        <figcaption>The village street by day.</figcaption>
       </figure>
       <figure>
-        <img src="maps/highgarden-castle/4.webp" width="2560" height="1440" loading="lazy"
-             alt="A rose garden under the castle's inner wall: a gazebo in a wheel of rose beds, a pergola walk and a white fountain, with towers above.">
-        <figcaption>The rose garden, below the keep.</figcaption>
+        <img src="maps/alpine-village/2.webp" width="2560" height="1440" loading="lazy"
+             alt="The village from above at dusk: chalets and a church tower with a green dome below a forested ski slope, with jagged pink peaks behind.">
+        <figcaption>The village under the peaks.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/alpine-village/3.webp" width="2560" height="1440" loading="lazy"
+             alt="The street at night in falling snow: warm shop windows, string lights overhead, a cafe terrace and a red sled in the snow.">
+        <figcaption>Snowfall on the lit street.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ============ MAP: Harbour Town (big build: a showcase reel and three images) ============ -->
+  <article class="map" id="harbour-town" data-index aria-labelledby="harbour-town-name">
+    <header class="map__head">
+      <h2 id="harbour-town-name">Harbour Town</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Harbour town</dd></div>
+        <div><dt>Size</dt><dd>500 × 450 studs</dd></div>
+        <div><dt>Parts</dt><dd>57,542</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="reel" src="maps/harbour-town/reel.mp4" poster="maps/harbour-town/reel-poster.webp"
+             width="1280" height="720" controls playsinline preload="none"
+             aria-label="A video tour of a Mediterranean harbour town: tall coloured houses around the bay, the quay and its cafes, the church, the lighthouse at golden hour, and the harbour lit up at night."></video>
+      <figcaption>Showcase reel, 45 seconds. No sound.</figcaption>
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/harbour-town/1.webp" width="2560" height="1440" loading="lazy"
+             alt="Tall houses in pink, yellow and red with green shutters stand in a row above a quay with cafes, flower pots and string lights, and painted boats sit in blue water below.">
+        <figcaption>The house fronts on the quay.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/harbour-town/2.webp" width="2560" height="1440" loading="lazy"
+             alt="A red and white lighthouse on a stone pier at golden hour, with the sun low beside it, sailing boats at anchor and orange light on the water.">
+        <figcaption>The lighthouse at golden hour.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/harbour-town/3.webp" width="2560" height="1440" loading="lazy"
+             alt="The harbour from above at night: lit windows in the house rows, a lit church front, lights along the quay and the lighthouse beam sweeping across the bay.">
+        <figcaption>The harbour at night.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ============ MAP: Main Street (big build: a showcase reel and three images) ============ -->
+  <article class="map" id="main-street" data-index aria-labelledby="main-street-name">
+    <header class="map__head">
+      <h2 id="main-street-name">Main Street</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Retro town</dd></div>
+        <div><dt>Size</dt><dd>580 × 400 studs</dd></div>
+        <div><dt>Parts</dt><dd>49,950</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="reel" src="maps/main-street/reel.mp4" poster="maps/main-street/reel-poster.webp"
+             width="1280" height="720" controls playsinline preload="none"
+             aria-label="A video tour of a 1950s American main street: the town from the air, the cinema, the diner counter, the hotel and the fountain square, then golden hour and the neon signs at night."></video>
+      <figcaption>Showcase reel, 44 seconds. No sound.</figcaption>
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/main-street/1.webp" width="2560" height="1440" loading="lazy"
+             alt="A 1950s town from above the diner: a curved hotel with a tall sign, a cinema tower, a pharmacy on the corner, classic cars at the crossing, a park with a fountain and green hills behind.">
+        <figcaption>The town from above the diner.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/main-street/2.webp" width="2560" height="1440" loading="lazy"
+             alt="Main Street at golden hour: the sun sets at the end of the road behind rays of light, street lamps are on, and the cinema, pharmacy and hotel signs glow above two parked cars.">
+        <figcaption>Golden hour down Main Street.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/main-street/3.webp" width="2560" height="1440" loading="lazy"
+             alt="The cinema at night: a tall neon blade sign, a marquee ringed with bulbs, lit poster cases and a ticket booth, with red and teal light on the wet road.">
+        <figcaption>The cinema at night.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ============ MAP: Mount Vernon (big build: a showcase reel and three images) ============ -->
+  <article class="map" id="mount-vernon" data-index aria-labelledby="mount-vernon-name">
+    <header class="map__head">
+      <h2 id="mount-vernon-name">Mount Vernon</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Historic mansion</dd></div>
+        <div><dt>Size</dt><dd>940 × 710 studs</dd></div>
+        <div><dt>Parts</dt><dd>41,556</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="reel" src="maps/mount-vernon/reel.mp4" poster="maps/mount-vernon/reel-poster.webp"
+             width="1280" height="720" controls playsinline preload="none"
+             aria-label="A video tour of a white Georgian mansion with a red roof: the grounds from the air, the front and its curved arcades, the entrance hall, the long porch at sunset and the dining room at night."></video>
+      <figcaption>Showcase reel, 44 seconds. No sound.</figcaption>
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/mount-vernon/1.webp" width="2560" height="1440" loading="lazy"
+             alt="The front of a white Georgian mansion with a red roof, a cupola and dark shutters, with curved arcades to its side buildings and a gravel drive around an oval lawn.">
+        <figcaption>The mansion front and the drive.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/mount-vernon/2.webp" width="2560" height="1440" loading="lazy"
+             alt="The river side of the mansion at sunset: a two-storey porch on square columns runs the whole front, windows glow, and white benches stand on the lawn.">
+        <figcaption>The long porch at sunset.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/mount-vernon/3.webp" width="2560" height="1440" loading="lazy"
+             alt="A tall dining room at night: green walls with white plaster trim, a large arched window, gilt-framed paintings and a round table set among rows of chairs.">
+        <figcaption>The dining room at night.</figcaption>
       </figure>
     </div>
   </article>
@@ -433,6 +579,11 @@
       <video class="spin" src="maps/SLUG/spin.mp4" poster="maps/SLUG/spin-poster.webp" width="W" height="H"
              muted loop playsinline preload="none" data-full="maps/SLUG/1.webp" aria-label="What it shows."></video>
       Keep 1.webp: it is the sharp still for the viewer and for reduced motion.
+    - A map with a showcase reel shows the reel as its main media, with its stills under it:
+      <video class="reel" src="maps/SLUG/reel.mp4" poster="maps/SLUG/reel-poster.webp" width="1280" height="720"
+             controls playsinline preload="none" aria-label="What the reel shows."></video>
+      <figcaption>Showcase reel, NN seconds. No sound.</figcaption>
+      It never plays by itself: the viewer presses play. The file is the 720p copy, under 10 MB.
 
   <article class="map" id="SLUG" data-index aria-labelledby="SLUG-name">
     <header class="map__head">

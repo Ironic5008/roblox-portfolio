@@ -134,7 +134,8 @@ document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
   const step = (d) => { if (set.length > 1) { i = (i + d + set.length) % set.length; show(); } };
 
   document.querySelectorAll('.map').forEach((map) => {
-    const imgs = [...map.querySelectorAll('figure img, figure video')];
+    /* A showcase reel (video.reel) keeps its own controls: it is not part of the viewer. */
+    const imgs = [...map.querySelectorAll('figure img, figure video.spin')];
     const title = map.querySelector('h2').textContent;
     imgs.forEach((im, n) => {
       const btn = document.createElement('button');

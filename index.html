@@ -55,7 +55,7 @@
        work and swap the Soon tag for the count. -->
   <nav class="tabs" aria-label="Kind of work">
    <div class="tabs__list" role="tablist">
-    <a class="tabs__tab" role="tab" href="#maps" id="tab-maps" aria-controls="maps" aria-selected="true">Maps <span class="tabs__n">10</span></a>
+    <a class="tabs__tab" role="tab" href="#maps" id="tab-maps" aria-controls="maps" aria-selected="true">Maps <span class="tabs__n">14</span></a>
     <a class="tabs__tab" role="tab" href="#scripting" id="tab-scripting" aria-controls="scripting" aria-selected="false">Scripting <span class="tabs__soon">Soon</span></a>
     <a class="tabs__tab" role="tab" href="#animation" id="tab-animation" aria-controls="animation" aria-selected="false">Animation <span class="tabs__n">6</span></a>
     <a class="tabs__tab" role="tab" href="#ui" id="tab-ui" aria-controls="ui" aria-selected="false">UI <span class="tabs__n">1</span></a>
@@ -177,6 +177,41 @@
   </article>
 
   <!-- ============ MAP: Main Street (big build: a showcase reel and three images) ============ -->
+  <article class="map" id="halden-avenue" data-index aria-labelledby="halden-avenue-name">
+    <header class="map__head">
+      <h2 id="halden-avenue-name">Halden Avenue</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Modern city</dd></div>
+        <div><dt>Size</dt><dd>424 × 344 studs</dd></div>
+        <div><dt>Parts</dt><dd>54,578</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="reel" src="maps/halden-avenue/reel.mp4" poster="maps/halden-avenue/reel-poster.webp"
+             width="1280" height="720" muted loop playsinline preload="none"
+             aria-label="A video tour of a modern city block after rain: the crossing from the air, the avenue with taxis and a bus, a glass tower corner, a corner market, brick walk-ups, a coffee shop and a pocket park, then blue hour with tail lamps mirrored on the wet road."></video>
+      <figcaption>Showcase reel, 42 seconds. No sound.</figcaption>
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/halden-avenue/1.webp" width="2560" height="1440" loading="lazy"
+             alt="A big-city crossing seen from a rooftop under a grey sky: a curved glass tower, a white stone tower with setbacks, brick walk-ups with fire escapes, a firehouse with its engine out, and taxis and a bus on dark wet roads with steam rising.">
+        <figcaption>The crossing from a rooftop.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/halden-avenue/2.webp" width="2560" height="1440" loading="lazy"
+             alt="A corner market on a grey day: fruit and flower stands under a green awning, a transit kiosk, a crossing signal, fire escapes above and cars waiting on the wet side street.">
+        <figcaption>The corner market, grey day.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/halden-avenue/3.webp" width="2560" height="1440" loading="lazy"
+             alt="Blue hour from road level behind two yellow taxis at a red light: their tail lamps are mirrored red on the wet road, with a lit glass lobby on the left and a corner market on the right.">
+        <figcaption>Blue hour behind the taxis.</figcaption>
+      </figure>
+    </div>
+  </article>
+
   <article class="map" id="main-street" data-index aria-labelledby="main-street-name">
     <header class="map__head">
       <h2 id="main-street-name">Main Street</h2>
@@ -208,6 +243,42 @@
         <img src="maps/main-street/3.webp" width="2560" height="1440" loading="lazy"
              alt="The cinema at night: a tall neon blade sign, a marquee ringed with bulbs, lit poster cases and a ticket booth, with red and teal light on the wet road.">
         <figcaption>The cinema at night.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ============ MAP: Yuzaka (big build: a showcase reel and three images) ============ -->
+  <article class="map" id="yuzaka" data-index aria-labelledby="yuzaka-name">
+    <header class="map__head">
+      <h2 id="yuzaka-name">Yuzaka</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Anime town</dd></div>
+        <div><dt>Size</dt><dd>560 × 440 studs</dd></div>
+        <div><dt>Parts</dt><dd>49,222</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="reel" src="maps/yuzaka/reel.mp4" poster="maps/yuzaka/reel-poster.webp"
+             width="1280" height="720" muted loop playsinline preload="none"
+             aria-label="A video tour of a Japanese seaside town in an anime style at pink dusk: a level crossing where the barrier arms come down and a train passes, a shopping street under paper lanterns, a shrine stair, a hill road under cherry trees, the school gate, and the town lighting up at blue hour."></video>
+      <figcaption>Showcase reel, 48 seconds. No sound.</figcaption>
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/yuzaka/1.webp" width="2560" height="1440" loading="lazy"
+             alt="A level crossing at pink dusk with striped barrier arms and red warning lamps, and beyond it a pier with a red and white beacon in front of the low sun, islands and pink clouds.">
+        <figcaption>The level crossing at dusk.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/yuzaka/2.webp" width="2560" height="1440" loading="lazy"
+             alt="A narrow Japanese shopping street lined with red and white paper lanterns, hanging banners, a bookshop, a bakery sign and fruit crates in front of the shops.">
+        <figcaption>The lantern shopping street.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/yuzaka/3.webp" width="2560" height="1440" loading="lazy"
+             alt="A Japanese high school with a clock tower and lit classroom windows behind a stone gate with a name plate, framed by pink cherry trees at dusk.">
+        <figcaption>The school gate and clock.</figcaption>
       </figure>
     </div>
   </article>
@@ -316,6 +387,76 @@
   </article>
 
   <!-- ============ MAP: Pine Pass (small build: a flyover and one image) ============ -->
+  <article class="map" id="kestrel-crossing" data-index aria-labelledby="kestrel-crossing-name">
+    <header class="map__head">
+      <h2 id="kestrel-crossing-name">Kestrel Crossing</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Military FPS map</dd></div>
+        <div><dt>Size</dt><dd>290 × 400 studs</dd></div>
+        <div><dt>Parts</dt><dd>23,943</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="reel" src="maps/kestrel-crossing/reel.mp4" poster="maps/kestrel-crossing/reel-poster.webp"
+             width="1280" height="720" muted loop playsinline preload="none"
+             aria-label="A video tour of a desert shooter map for six against six: the outpost and the old town from the air, a patrol truck at the command post, the road to the bridge, a watchtower, the depot, the dry riverbed under the bridge, the town at sunset, and both halves at night."></video>
+      <figcaption>Showcase reel, 45 seconds. No sound.</figcaption>
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/kestrel-crossing/1.webp" width="2560" height="1440" loading="lazy"
+             alt="An old desert town at sunset seen from a roof: the sun sets through a gap in the mountains and lights a tea house, a market hall with a clock, parked pickups and the walled outpost beyond.">
+        <figcaption>Sunset over the old town.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/kestrel-crossing/2.webp" width="2560" height="1440" loading="lazy"
+             alt="A sand-coloured patrol truck parked in front of a concrete command post with an open door, blast walls on the left and hazy mountains behind.">
+        <figcaption>The command post, north base.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/kestrel-crossing/3.webp" width="2560" height="1440" loading="lazy"
+             alt="The old town at night from a rooftop: warm windows in the market hall, a lit square with stalls and palms, power pylons and a wind pump against the dark hills.">
+        <figcaption>The town square at night.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="map" id="borealis-station" data-index aria-labelledby="borealis-station-name">
+    <header class="map__head">
+      <h2 id="borealis-station-name">Borealis Station</h2>
+      <dl class="map__facts">
+        <div><dt>Type</dt><dd>Sci-fi FPS map</dd></div>
+        <div><dt>Size</dt><dd>224 × 336 studs</dd></div>
+        <div><dt>Parts</dt><dd>9,327</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <figure class="map__main">
+      <video class="reel" src="maps/borealis-station/reel.mp4" poster="maps/borealis-station/reel-poster.webp"
+             width="1280" height="720" muted loop playsinline preload="none"
+             aria-label="A video tour of an orbital research station built as a six against six shooter map: the station in front of a huge moon, the roofs from above, the north ready room, the junction console, the reactor core from the doorway and from the catwalk, the cryo lab, hydroponics, the server room and the long window gallery with a planet model in a glass case."></video>
+      <figcaption>Showcase reel, 40 seconds. No sound.</figcaption>
+    </figure>
+    <div class="map__more">
+      <figure>
+        <img src="maps/borealis-station/1.webp" width="2560" height="1440" loading="lazy"
+             alt="A two-storey reactor hall in cold white light: a glowing reactor column with light rings stands in a sunken pit, with ramps, low cover, stairs to a catwalk ring and doors on every side.">
+        <figcaption>The reactor core, mid lane.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/borealis-station/2.webp" width="2560" height="1440" loading="lazy"
+             alt="A long gallery with tall windows onto space: a huge grey moon fills the glass, and a model of an ice planet stands in a round glass case with light rings.">
+        <figcaption>The window gallery, west lane.</figcaption>
+      </figure>
+      <figure>
+        <img src="maps/borealis-station/3.webp" width="2560" height="1440" loading="lazy"
+             alt="The station from straight above with the roofs taken off: three lanes mirrored left and right, a cyan side and an amber side, with the square reactor core in the middle and the window gallery along the bottom.">
+        <figcaption>Three lanes, mirrored for teams.</figcaption>
+      </figure>
+    </div>
+  </article>
+
   <article class="map" id="pine-pass" data-index aria-labelledby="pine-pass-name">
     <header class="map__head">
       <h2 id="pine-pass-name">Pine Pass</h2>

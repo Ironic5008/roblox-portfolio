@@ -132,6 +132,7 @@ main { padding-top: var(--bar-h); }
   text-transform: uppercase; letter-spacing: 0.06em;
 }
 .map__facts dd { margin: 0; font-size: var(--sc-t-sm); font-weight: 500; font-variant-numeric: tabular-nums; }
+.map__facts a { color: var(--sc-accent); text-decoration: underline; text-underline-offset: 3px; }
 
 .map figure { margin: 0; }
 .map img {

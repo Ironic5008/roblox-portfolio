@@ -165,7 +165,7 @@ main { padding-top: var(--bar-h); }
 /* ---------- contact: typeset like a label ---------- */
 .contact {
   margin-top: var(--sc-section);
-  min-height: 52svh; display: grid; grid-template-rows: 1fr auto;
+  min-height: 52svh; display: grid; grid-template-rows: 1fr auto; row-gap: var(--sc-5);
   padding: 0 var(--sc-gutter) var(--sc-6);
 }
 .contact__plate {
@@ -196,6 +196,23 @@ main { padding-top: var(--bar-h); }
 }
 .copy__hint { font-family: var(--mono); font-size: var(--sc-t-xs); color: var(--sc-accent); }
 .copy:active { transform: translateY(1px); }
+/* The Discord button: opens his profile in Discord. The handle with Copy sits beside it. */
+.label dd.discord { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sc-3) var(--sc-4); margin-top: var(--sc-1); }
+.discord__go {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  padding: 0.7rem 1.1rem; border-radius: var(--radius);
+  background: var(--sc-accent); color: var(--sc-accent-ink);
+  font-size: var(--sc-t-sm); font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: background 200ms var(--sc-ease-out), transform 140ms var(--sc-ease-out), box-shadow 200ms var(--sc-ease-out);
+}
+.discord__go svg { width: 1.3em; height: 1.3em; flex: none; fill: currentColor; }
+.discord__go:active { transform: translateY(1px); }
+@media (hover: hover) and (pointer: fine) {
+  .discord__go:hover {
+    background: color-mix(in oklab, var(--sc-accent) 86%, black);
+    box-shadow: 0 6px 18px -8px var(--sc-accent);
+  }
+}
 @media (hover: hover) and (pointer: fine) { .copy:hover .copy__handle { text-decoration-color: var(--sc-ink); } }
 .foot {
   max-width: 84rem; width: 100%; margin-inline: auto;

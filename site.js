@@ -60,6 +60,54 @@
   addEventListener('hashchange', fromHash);
 })();
 
+/* Contact links (Contact in the bar, the Buy row on a map): slide down to the contact
+   section with one eased move, the same in every browser (Ironic, 2027-01-01). The
+   visitor can take over at any moment: wheel, touch, a key or a press stops the slide. */
+(() => {
+  const target = document.getElementById('contact');
+  if (!target) return;
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let raf = 0;
+  const stop = () => {
+    if (!raf) return;
+    cancelAnimationFrame(raf); raf = 0;
+    root.style.scrollBehavior = '';
+  };
+  const dest = () => {
+    const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const y = target.getBoundingClientRect().top + scrollY - pad;
+    return Math.max(0, Math.min(y, root.scrollHeight - innerHeight));
+  };
+  const slide = () => {
+    stop();
+    const from = scrollY;
+    const ms = Math.max(650, Math.min(1500, Math.abs(dest() - from) * 0.25));
+    const t0 = performance.now();
+    root.style.scrollBehavior = 'auto';   /* the engine's own smooth scroll would fight each step */
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / ms);
+      scrollTo(0, from + (dest() - from) * ease(t));
+      if (t < 1) { raf = requestAnimationFrame(step); return; }
+      stop();
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    };
+    raf = requestAnimationFrame(step);
+  };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) =>
+    addEventListener(type, stop, { passive: true }));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href="#contact"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (location.hash !== '#contact') history.pushState(null, '', '#contact');
+    if (reduce.matches) { root.style.scrollBehavior = 'auto'; scrollTo(0, dest()); root.style.scrollBehavior = ''; return; }
+    slide();
+  });
+})();
+
 /* Copy the Discord handle. */
 document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
   const hint = btn.querySelector('.copy__hint');
